@@ -17,6 +17,8 @@ LOGO_NEG = logo('valorg-horizontal-negativo')
 
 def ic(name, cls='ic'):
     s = (B / 'phosphor' / f'{name}.svg').read_text().strip()
+    s = re.sub(r'<metadata.*?</metadata>', '', s, flags=re.S)
+    s = re.sub(r'\sxmlns:c2pa="[^"]*"', '', s)
     return s.replace('<svg ', f'<svg class="{cls}" aria-hidden="true" focusable="false" ', 1)
 
 LEAF = '<svg viewBox="50 2 20 27" aria-hidden="true"><path d="M60 28C68.25 21 66.19 8.5 60 3C53.81 8.5 51.75 21 60 28Z" fill="#2F7C78"/></svg>'
@@ -28,8 +30,13 @@ def crown(teal='#6FB3AC'):
          ('M43.82 38.11 C41.68 29.72 31.97 26.82 25.85 29.34 C27.63 35.72 35.90 41.59 43.82 38.11Z', teal),
          ('M76.18 38.11 C84.10 41.59 92.37 35.72 94.15 29.34 C88.03 26.82 78.32 29.72 76.18 38.11Z', teal)]
     order = [3, 1, 0, 2, 4]
-    return '<svg viewBox="24 1 72 42" aria-hidden="true">' + ''.join(
-        f'<path class="f f{i}" d="{L[k][0]}" fill="{L[k][1]}"/>' for i, k in enumerate(order)) + '</svg>'
+    out = ''
+    for i, k in enumerate(order):
+        d, c = L[k]
+        m = re.match(r'M([\d.]+) ([\d.]+)', d)
+        ouro = ' ouro' if c == '#C49A4C' else ''
+        out += f'<path class="f f{i}{ouro}" style="transform-origin:{_orig(d, float(m.group(1)), float(m.group(2)))}" d="{d}" fill="{c}"/>'
+    return '<svg viewBox="24 1 72 42" aria-hidden="true">' + out + '</svg>'
 
 SERV = [('estrategia', 'Estratégia de RH', 'Traduzimos a estratégia da empresa num plano de RH concreto, com prioridades, políticas e indicadores que a direcção acompanha.'),
  ('organizacional', 'Desenvolvimento organizacional', 'Diagnosticamos a estrutura, as funções e a cultura e desenhamos o modelo organizacional que sustenta o crescimento e a mudança.'),
@@ -59,7 +66,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.5 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.6 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -108,8 +115,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/PlayfairDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=2.5">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=2.5" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=2.6">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=2.6" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -178,7 +185,7 @@ def home():
 <h1 class="h-display">Pessoas com estratégia. Resultados com valor.</h1>
 <p class="lead sub">Ajudamos empresas a transformar a gestão de pessoas numa vantagem competitiva e apoiamos profissionais a dar o próximo passo na carreira.</p>
 <div class="acts"><a class="btn btn-p" href="contacto.html">Marcar uma conversa</a><a class="btn btn-s" href="servicos.html">Conhecer os serviços</a></div></div>
-<div class="arvore">{arvore()}</div></div></section>
+<div class="copa"><div class="folhas">{crown()}</div><div class="foto">{PH_FOTO}</div></div></div></section>
 {NUMEROS}
 <section><div class="wrap"><span class="olho">Para quem trabalhamos</span><h2 class="h1">Para empresas que querem crescer e profissionais que querem avançar</h2><div class="dois">
 <div class="painel"><span class="olho">Para empresas</span><h3>O RH de que a sua empresa precisa, quando precisa.</h3>

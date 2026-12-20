@@ -424,3 +424,44 @@ h3,h4,.h3{font-family:var(--f-sub);font-weight:700;letter-spacing:0;line-height:
 /* v2.5: correcções (sem mudar o aspecto desenhado no manual) */
 [hidden]{display:none!important}
 .campo label.op{display:flex}
+
+/* v2.6: herói da v2 (folhas sobre o espaço da fotografia). As folhas brotam ao abrir e depois balançam numa brisa leve;
+   as douradas mexem um pouco mais. Tamanho e posição iguais aos da v2. */
+.copa .f{transform-box:fill-box;animation:folha var(--t-revelar) var(--ease-out) both,brisa 6s cubic-bezier(.45,0,.55,1) 1.4s infinite;--a:1.2deg}
+.copa .f.ouro{--a:2.2deg}
+.copa .f0{animation-duration:var(--t-revelar),7s}.copa .f1{animation-delay:60ms,1.6s;animation-duration:var(--t-revelar),6.4s}
+.copa .f2{animation-delay:120ms,1.5s;animation-duration:var(--t-revelar),5.6s}.copa .f3{animation-delay:180ms,1.8s;animation-duration:var(--t-revelar),6.8s}
+.copa .f4{animation-delay:240ms,1.7s;animation-duration:var(--t-revelar),6.2s}
+@keyframes brisa{0%{transform:rotate(0)}25%{transform:rotate(var(--a))}75%{transform:rotate(calc(var(--a) * -1))}100%{transform:rotate(0)}}
+.copa.parado .f{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.copa .f{animation:none!important}}
+
+/* v2.6: arrumação. A marca não muda; só alinhamentos, alturas e espaçamentos. */
+/* formulários: a regra geral dos rótulos não se aplica às caixas de consentimento nem à zona do CV */
+.campo label.cons{display:flex;font-weight:400;margin-bottom:0}
+.campo label.anexo{display:flex;align-items:center;padding:18px 16px;margin-bottom:0;font-weight:400;min-height:60px}
+.cons+.cons{margin-top:14px}
+/* cartões da mesma fila com a mesma altura e a acção sempre no fundo */
+.painel{display:flex;flex-direction:column}
+.painel>.btn,.painel>a.btn{margin-top:auto;align-self:flex-start}
+.painel ul{margin-bottom:28px}
+.painel ul+p{margin-top:0;margin-bottom:28px}
+.cartoes{align-items:stretch}
+.cartoes>*{display:flex;flex-direction:column;height:100%}
+.cartoes>*>a:last-child,.cartoes>*>.lk2:last-child{margin-top:auto;padding-top:14px;align-self:flex-start}
+/* números: o mesmo ritmo nas três colunas */
+.numeros li{display:flex;flex-direction:column}
+.numeros b{text-wrap:balance}
+/* cabeçalho no telemóvel: logótipo à esquerda, botão do menu compacto à direita */
+.top .logo{flex:none}
+@media (max-width:960px){.menu-btn{margin-left:auto;width:auto}}
+/* O nome (Sobre nós): bloco com a mesma linguagem dos painéis */
+#nome>div{background:var(--branco);border:1px solid var(--linha);border-left:3px solid var(--ouro);border-radius:var(--r-3);padding:32px 36px}
+#nome>div .lead{margin:0}
+#nome{align-items:center}
+@media (max-width:960px){#nome{display:block!important}#nome>div{margin-top:24px;padding:24px}}
+/* títulos dos formulários com o mesmo espaço até ao cartão; o primeiro campo não acrescenta espaço em cima */
+.flay h2.h1{margin-bottom:24px!important}
+.form .resumo[hidden]+.campo,.form>.campo:first-child,.form>fieldset.campo:first-of-type{margin-top:0}
+/* ao abrir uma ligação para um serviço, o título não fica escondido por trás do cabeçalho */
+article[id],section[id],[id].pilar{scroll-margin-top:112px}

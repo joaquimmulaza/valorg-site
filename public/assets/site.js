@@ -126,7 +126,7 @@
 })();
 /* Árvore do herói: a brisa pára quando o herói sai do ecrã (poupa bateria). */
 (function () {
-  var a = document.querySelector('.vg-arvore');
+  var a = document.querySelector('.vg-arvore') || document.querySelector('.hero .copa');
   if (!a || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (es) { a.classList.toggle('parado', !es[0].isIntersecting); }).observe(a);
 })();
