@@ -5,7 +5,7 @@ def page(LOGO, ic):
     side = ''.join(f'<a href="#{k}" data-v="{k}"{" aria-current=page" if i == 0 else ""}>{ic(n)}{t}</a>' for i, (k, t, n) in enumerate(nav))
     return f'''<!DOCTYPE html><html lang="pt-AO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Painel · Valor.G Consultoria</title><meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/painel.css"></head>
+<link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v=2.5"><link rel="stylesheet" href="/assets/painel.css?v=2.5"></head>
 <body class="pn">
 <div class="previa" role="note"><div class="wrap"><span><b>Demonstração do painel.</b> Os dados são exemplos e nada é guardado. Na versão final, cada pessoa entra com a sua conta.</span><a href="/">Voltar ao site</a></div></div>
 <div id="entrar" class="entrar"><form class="form" id="f-entrar" novalidate><a class="logo" href="/">{LOGO}</a><h1>Entrar no painel</h1>
@@ -44,4 +44,4 @@ def page(LOGO, ic):
 <div class="tab" role="region" aria-label="Registo de acessos" tabindex="0"><table><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th></tr></thead><tbody id="t-registo"></tbody></table></div></section>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 </main></div>
-<script src="/assets/painel.js" defer></script></body></html>'''
+<script src="/assets/painel.js?v=2.5" defer></script></body></html>'''

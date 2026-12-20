@@ -420,3 +420,7 @@ h3,h4,.h3{font-family:var(--f-sub);font-weight:700;letter-spacing:0;line-height:
   .pilar h3{font-size:22px}.pilar h3 .n{font-size:22px}
   .blocos{display:block}
 }
+
+/* v2.5: correcções (sem mudar o aspecto desenhado no manual) */
+[hidden]{display:none!important}
+.campo label.op{display:flex}
