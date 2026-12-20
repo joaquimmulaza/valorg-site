@@ -88,6 +88,8 @@
     // Área vinda da página Serviços
     var area = new URLSearchParams(location.search).get('area');
     if (area && f.elements.area) { f.elements.area.value = area; }
+    var qp = new URLSearchParams(location.search), qv = (/^(empresa|particular)$/.test(qp.get('quem') || '') ? qp.get('quem') : '') || (/^(carreira|curriculo|entrevistas)$/.test(area || '') ? 'particular' : '');
+    if (qv) { var r = f.querySelector('input[name=quem][value=' + qv + ']'); if (r) r.checked = true; }
     // Empresa só para empresas
     var radios = f.querySelectorAll('input[name=quem]');
     function quem() {
