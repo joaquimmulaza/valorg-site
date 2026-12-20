@@ -420,30 +420,3 @@ h3,h4,.h3{font-family:var(--f-sub);font-weight:700;letter-spacing:0;line-height:
   .pilar h3{font-size:22px}.pilar h3 .n{font-size:22px}
   .blocos{display:block}
 }
-
-/* ===== v2.3: "Para quem trabalhamos" com o texto da Gizela ===== */
-.pqt .h1{max-width:18em}
-.pqt-g{display:grid;grid-template-columns:7fr 5fr;gap:24px;margin-top:48px;align-items:stretch}
-.pqt-c{border-radius:var(--r-3);padding:44px;display:flex;flex-direction:column}
-.pqt-c.emp{background:var(--branco);border:1px solid var(--linha)}
-.pqt-c.prof{background:var(--petroleo)}
-.pqt-c h3{font:600 30px/1.2 var(--f-titulo);margin-top:4px}
-.pqt-c p{margin-top:14px;color:var(--tinta-2)}
-.pqt-c.prof p{color:var(--agua-nevoa)}
-.pqt-c .forte{color:var(--tinta);font-weight:700}
-.checks{list-style:none;margin:24px 0 0;padding:0}
-.checks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--linha);font-weight:600}
-.prof .checks li{border-top-color:#2E5961}
-.checks .ic{width:22px;height:22px;margin-top:1px;color:var(--agua-escuro)}
-.prof .checks .ic{color:var(--agua-claro)}
-.pqt-c .modo{margin-top:22px;padding:14px 16px;background:var(--ok-fundo);border-radius:var(--r-2);color:var(--tinta);font-size:16px}
-.pqt-c .btn{margin-top:28px;align-self:flex-start}
-.pqt-c.prof .btn{margin-top:auto}
-.pqt-c.prof .checks{margin-bottom:28px}
-@media (max-width:960px){
-  .pqt-g{grid-template-columns:1fr;gap:16px;margin-top:32px}
-  .pqt-c{padding:28px 22px}
-  .pqt-c h3{font-size:25px}
-  .pqt-c .btn{align-self:stretch}
-}
-.checks .ic{fill:var(--agua-escuro)}.prof .checks .ic{fill:var(--agua-claro)}

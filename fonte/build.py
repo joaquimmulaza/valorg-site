@@ -59,7 +59,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.3 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.4 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -180,20 +180,17 @@ def home():
 <div class="acts"><a class="btn btn-p" href="contacto.html">Marcar uma conversa</a><a class="btn btn-s" href="servicos.html">Conhecer os serviços</a></div></div>
 <div class="arvore">{arvore()}</div></div></section>
 {NUMEROS}
-<section class="pqt"><div class="wrap"><span class="olho">Para quem trabalhamos</span><h2 class="h1">Para empresas que querem crescer e profissionais que querem avançar</h2>
-<div class="pqt-g">
-<div class="pqt-c emp"><span class="olho">Para empresas</span><h3>O RH de que a sua empresa precisa, quando precisa.</h3>
+<section><div class="wrap"><span class="olho">Para quem trabalhamos</span><h2 class="h1">Para empresas que querem crescer e profissionais que querem avançar</h2><div class="dois">
+<div class="painel"><span class="olho">Para empresas</span><h3>O RH de que a sua empresa precisa, quando precisa.</h3>
 <p>Soluções estratégicas e integradas de Recursos Humanos, ajustadas à realidade e às prioridades do seu negócio, seja qual for a dimensão ou o sector.</p>
 <p>Uma equipa de especialistas para gerir, estruturar e desenvolver o seu capital humano, sem os custos fixos de um departamento interno.</p>
-<p class="forte">Mais estratégia, mais flexibilidade e mais valor para o seu negócio.</p>
-<ul class="checks"><li>{ic("check-circle")}Contratações certas à primeira, sem o custo de um erro</li><li>{ic("check-circle")}Salários e benefícios justos, competitivos e sustentáveis</li><li>{ic("check-circle")}Equipas motivadas, que ficam e fazem crescer o negócio</li></ul>
-<p class="modo">Projecto pontual ou acompanhamento mensal: escolha o que se ajusta à fase da sua empresa.</p>
+<p><b style="color:var(--tinta)">Mais estratégia, mais flexibilidade e mais valor para o seu negócio.</b></p><ul>
+{li_leaf("Contratações certas à primeira, sem o custo de um erro")}{li_leaf("Salários e benefícios justos, competitivos e sustentáveis")}{li_leaf("Equipas motivadas, que ficam e fazem crescer o negócio")}</ul>
+<p style="margin:-12px 0 24px">Projecto pontual ou acompanhamento mensal: escolha o que se ajusta à fase da sua empresa.</p>
 <a class="btn btn-p" href="contacto.html?quem=empresa">Pedir proposta à medida</a></div>
-<div class="pqt-c prof dark"><span class="olho">Para profissionais</span><h3>O seu próximo passo, com quem está do outro lado da mesa</h3>
-<p class="sub">Veja a sua candidatura pelos olhos de quem decide a contratação.</p>
-<ul class="checks"><li>{ic("check-circle")}Orientação de carreira</li><li>{ic("check-circle")}Currículo que se destaca</li><li>{ic("check-circle")}Preparação para entrevistas</li></ul>
-<a class="btn btn-p" href="contacto.html?area=carreira">Marcar sessão de carreira</a></div>
-</div></div></section>
+<div class="painel"><span class="olho">Para profissionais</span><h3>O seu próximo passo, com quem está do outro lado da mesa</h3><p>Veja a sua candidatura pelos olhos de quem decide a contratação.</p><ul>
+{li_leaf("Orientação de carreira")}{li_leaf("Currículo que se destaca")}{li_leaf("Preparação para entrevistas")}</ul>
+<a class="btn btn-s" href="contacto.html?area=carreira">Marcar sessão de carreira</a></div></div></div></section>
 <section class="sand"><div class="wrap"><div class="cab"><div><span class="olho">O que fazemos</span><h2 class="h1">Soluções de RH à medida da sua organização</h2></div><a class="link" href="servicos.html">Ver todos os serviços</a></div>
 <div class="grupo-t"><h3>Para empresas</h3></div>{lista_num(SERV, "servicos.html")}
 <div class="grupo-t"><h3>Para particulares</h3></div>{lista_num(PART, "servicos.html")}</div></section>
