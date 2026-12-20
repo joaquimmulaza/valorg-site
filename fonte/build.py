@@ -1,0 +1,365 @@
+# Gera a v1 (pré-visualização) do site da Valor.G em ../www a partir do manual de UI/UX v1.1.
+# Ícones: Phosphor (MIT), em fonte/phosphor. Nunca Lucide. Logótipos: ficheiros oficiais em identidade/final/svg, sem redesenho.
+import re, json
+from pathlib import Path
+B = Path(__file__).resolve().parent
+OUT = B.parent / 'www'
+ID = Path('/mnt/project-files/valor-g/identidade/final/svg')
+
+def logo(name, label='Valor.G Consultoria'):
+    s = (ID / f'{name}.svg').read_text()
+    s = re.sub(r'<metadata.*?</metadata>', '', s, flags=re.S)
+    s = re.sub(r'\s(width|height)="[^"]*"', '', s, count=2)
+    s = re.sub(r'\sxmlns:c2pa="[^"]*"', '', s)
+    return s.replace('<svg ', f'<svg role="img" aria-label="{label}" ', 1)
+LOGO = logo('valorg-horizontal-sem-assinatura-cor')
+LOGO_NEG = logo('valorg-horizontal-negativo')
+
+def ic(name, cls='ic'):
+    s = (B / 'phosphor' / f'{name}.svg').read_text().strip()
+    return s.replace('<svg ', f'<svg class="{cls}" aria-hidden="true" focusable="false" ', 1)
+
+LEAF = '<svg viewBox="50 2 20 27" aria-hidden="true"><path d="M60 28C68.25 21 66.19 8.5 60 3C53.81 8.5 51.75 21 60 28Z" fill="#2F7C78"/></svg>'
+LEAF_G = '<svg viewBox="50 2 20 27" aria-hidden="true"><path d="M60 28C68.25 21 66.19 8.5 60 3C53.81 8.5 51.75 21 60 28Z" fill="#8A6A2E"/></svg>'
+def crown(teal='#6FB3AC'):
+    L = [('M60.00 28.00 C68.25 21.00 66.19 8.50 60.00 3.00 C53.81 8.50 51.75 21.00 60.00 28.00Z', '#C49A4C'),
+         ('M50.46 30.74 C53.49 21.25 45.78 12.50 38.27 11.23 C36.13 18.54 40.61 29.30 50.46 30.74Z', '#C49A4C'),
+         ('M69.54 30.74 C79.39 29.30 83.87 18.54 81.73 11.23 C74.22 12.50 66.51 21.25 69.54 30.74Z', '#C49A4C'),
+         ('M43.82 38.11 C41.68 29.72 31.97 26.82 25.85 29.34 C27.63 35.72 35.90 41.59 43.82 38.11Z', teal),
+         ('M76.18 38.11 C84.10 41.59 92.37 35.72 94.15 29.34 C88.03 26.82 78.32 29.72 76.18 38.11Z', teal)]
+    order = [3, 1, 0, 2, 4]
+    return '<svg viewBox="24 1 72 42" aria-hidden="true">' + ''.join(
+        f'<path class="f f{i}" d="{L[k][0]}" fill="{L[k][1]}"/>' for i, k in enumerate(order)) + '</svg>'
+
+SERV = [('estrategia', 'Estratégia de RH', 'Alinhar as pessoas aos objectivos do negócio, com políticas, indicadores e um plano claro.'),
+ ('recrutamento', 'Recrutamento e selecção', 'Encontrar as pessoas certas, com processos rigorosos e avaliação de competências, do perfil à integração.'),
+ ('desenvolvimento', 'Desenvolvimento de pessoas', 'Formação, avaliação de desempenho e planos de carreira que fazem crescer o talento.'),
+ ('organizacional', 'Desenvolvimento organizacional', 'Estrutura, funções, clima e cultura organizacional preparados para o crescimento.'),
+ ('compensacao', 'Compensação e benefícios', 'Tabelas salariais justas e competitivas e pacotes de benefícios que retêm talento.'),
+ ('salarios', 'Processamento salarial', 'Processamento de salários rigoroso e dentro dos prazos, de acordo com a legislação angolana.'),
+ ('administracao', 'Administração de RH', 'Gestão administrativa de cada colaborador, contratos e obrigações legais, para que se concentre no negócio.')]
+PART = [('carreira', 'Orientação de carreira', 'Uma conversa estruturada para perceber onde está, o que quer e qual o próximo passo profissional.'),
+ ('curriculo', 'Revisão de currículo', 'Um CV claro e actual, revisto com o olhar de quem recruta.'),
+ ('entrevistas', 'Preparação para entrevistas', 'Treino de entrevista com perguntas reais e conselhos práticos para se apresentar com confiança.')]
+NAV = [('sobre', 'Sobre nós'), ('servicos', 'Serviços'), ('candidatos', 'Candidatos'), ('contacto', 'Fale connosco')]
+TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
+MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
+
+def previa():
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.1 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+            '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
+
+def header(cur=None):
+    nav = ''.join(f'<a href="{k}.html"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, t in NAV)
+    fnav = ''.join(f'<a href="{k}.html"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, t in [('index', 'Início')] + NAV)
+    return (f'<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>{previa()}'
+            f'<header class="top"><div class="wrap"><a class="logo" href="index.html">{LOGO}</a><nav class="nav" aria-label="Principal">{nav}'
+            f'<a class="btn btn-p btn-sm" href="contacto.html">Marcar uma conversa</a></nav>'
+            f'<button class="menu-btn" type="button" aria-expanded="false" aria-controls="folha">{ic("list")}Menu</button></div></header>'
+            f'<div class="folha" id="folha" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="wrap"><div class="t"><a class="logo" href="index.html">{LOGO}</a>'
+            f'<button class="menu-btn fechar" type="button">{ic("x")}Fechar</button></div><nav aria-label="Principal">{fnav}</nav>'
+            f'<a class="btn btn-p" href="contacto.html">Marcar uma conversa</a><p class="ct">{TEL}<br>{EMAIL}</p></div></div>')
+
+FOOT = (f'<footer class="pe dark"><div class="wrap"><div class="grid"><div><a class="logo" href="index.html">{LOGO_NEG}</a>'
+        '<p class="sub" style="margin-top:20px;max-width:22em">Pessoas com estratégia. Resultados com valor.</p><p class="sub" style="margin-top:8px;max-width:22em">Consultoria de recursos humanos para empresas e particulares, em Luanda.</p></div>'
+        '<div><h2 class="h4" style="font:600 15px/1.4 var(--f-texto);color:var(--agua-nevoa);margin-bottom:14px">Páginas</h2><ul>' + ''.join(f'<li><a href="{k}.html">{t}</a></li>' for k, t in NAV) + '</ul></div>'
+        f'<div><h2 style="font:600 15px/1.4 var(--f-texto);color:var(--agua-nevoa);margin-bottom:14px">Contactos</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>'
+        f'<li><a href="tel:{TEL_H}">{TEL}</a> (telefone)</li><li><a href="https://wa.me/{TEL_H[1:]}">WhatsApp {TEL}</a></li>'
+        f'<li>{MORADA}</li><li class="li">{ic("linkedin-logo")}LinkedIn <span class="ph">conta a criar</span></li></ul></div></div>'
+        '<div class="base"><span>© 2026 Valor.G Consultoria</span><span><a href="privacidade.html" style="text-decoration:underline">Política de privacidade</a></span></div></div></footer>')
+
+SITE = 'https://valorg.ao'
+LANCADO = False  # no lançamento: True (tira noindex e abre o robots.txt)
+LD_ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE + "/#valorg",
+  "name": "Valor.G Consultoria", "url": SITE + "/", "logo": SITE + "/assets/valorg-logo.png", "image": SITE + "/assets/og-valorg.png",
+  "description": "Consultoria de recursos humanos em Luanda para empresas e particulares: estratégia de RH, recrutamento e selecção, desenvolvimento de pessoas, compensação, processamento salarial, orientação de carreira, revisão de currículo e preparação para entrevistas.", "slogan": "Pessoas com estratégia. Resultados com valor.",
+  "email": EMAIL, "telephone": TEL_H,
+  "address": {"@type": "PostalAddress", "streetAddress": "Condomínio Belas Business Park, Torre Cuanza Sul, 6.º piso", "addressLocality": "Talatona, Luanda", "addressCountry": "AO"},
+  "areaServed": [{"@type": "City", "name": "Luanda"}, {"@type": "Country", "name": "Angola"}],
+  "founder": {"@type": "Person", "name": "Gizela Carvalho"}, "knowsLanguage": "pt",
+  "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Serviços de recursos humanos", "itemListElement": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "url": f"{SITE}/servicos/#{k}", "audience": {"@type": "BusinessAudience" if (k, t, s) in SERV else "Audience", "audienceType": "Empresas" if (k, t, s) in SERV else "Particulares"}}} for k, t, s in SERV + PART]}}
+
+def url(slug): return SITE + ('/' if slug == 'index' else f'/{slug}/')
+def doc(title, desc, body, cur=None, slug='index', crumbs=None):
+    ld = [LD_ORG] if slug == 'index' else []
+    if crumbs:
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate([("Início", SITE + "/")] + crumbs)]})
+    ldh = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    robots = 'index,follow' if LANCADO else 'noindex,nofollow'
+    return f'''<!DOCTYPE html><html lang="pt-AO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url(slug)}">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_AO"><meta property="og:site_name" content="Valor.G Consultoria">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url(slug)}"><meta property="og:image" content="{SITE}/assets/og-valorg.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
+<link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/PlayfairDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
+<link rel="stylesheet" href="/assets/site.css">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js" defer></script></body></html>'''
+
+def limpa(h):
+    # URLs limpas e absolutas
+    h = h.replace('href="index.html"', 'href="/"').replace('href="painel.html"', 'href="/painel/"')
+    h = re.sub(r'href="(servicos|sobre|candidatos|contacto|privacidade)\.html', r'href="/\1/', h)
+    return h
+
+def li_leaf(t, s=''):
+    return f'<li>{LEAF}<b>{t}</b><span>{s}</span></li>' if s else f'<li>{LEAF}{t}</li>'
+PH_FOTO = '<span class="ph" style="color:inherit;border-color:currentColor">Fotografia de equipa (banco gratuito, a escolher)</span>'
+PH_RETRATO = '<span class="ph" style="color:inherit;border-color:currentColor">Retrato profissional da Gizela (a fornecer)</span>'
+VALORES = '''<div class="vals"><div><h3>Credibilidade</h3><p>Dizemos o que fazemos e fazemos o que dizemos.</p></div>
+<div><h3>Confiança</h3><p>Tratamos cada empresa e cada candidato com discrição e respeito.</p></div>
+<div><h3>Amor pelo capital humano</h3><p>As pessoas são o maior valor de qualquer organização.</p></div></div>'''
+CTA = f'''<section class="cta sand"><div class="wrap"><div><h2 class="h1">Vamos valorizar o capital humano da sua organização?</h2>
+<p class="lead sub sem">A primeira conversa é sem compromisso.</p></div><a class="btn btn-p" href="contacto.html">Fale connosco</a></div></section>'''
+NUMEROS = '''<section class="numeros" aria-label="A Valor.G em números"><div class="wrap"><ul>
+<li><b>14 anos</b><span>de experiência da fundadora em recursos humanos, da área técnica à direcção</span></li>
+<li><b>4 sectores</b><span>Serviços, saúde, seguros e retalho</span></li>
+<li><b>Empresas e particulares</b><span>Para organizações e para quem quer crescer profissionalmente</span></li></ul></div></section>'''
+PASSOS = '''<ol class="passos trab">
+<li><b>Diagnóstico</b><span>Ouvimos, analisamos e identificamos as prioridades.</span></li>
+<li><b>Proposta à medida</b><span>Plano de acção com objectivos, prazos e indicadores claros.</span></li>
+<li><b>Implementação e acompanhamento</b><span>Executamos consigo e medimos o impacto nas pessoas e no negócio.</span></li></ol>'''
+def lista_num(items, base):
+    return '<ul class="servs num">' + ''.join(f'<li><b><a href="{base}#{k}">{t}</a></b><span>{d}</span></li>' for k, t, d in items) + '</ul>'
+CIT_EXEMPLO = '<span class="ph-nota">Citação de exemplo, a validar com a Gizela</span>'
+
+ARVORE_BODY=('M60 64.5 C66 54 80 40.5 94 40 C78 53 64.4 72 64.4 86 C64.4 97 68 103.6 77 104 L43 104 C52 103.6 55.599999999999994 97 55.6 86 C55.599999999999994 72 42 53 26 40 C40 40.5 54 54 60 64.5Z', '#F7F3EC')
+ARVORE_HEAD=('60', '46', '7.6', '#F7F3EC')
+ARVORE_LEAVES=[('M60.00 28.00 C68.25 21.00 66.19 8.50 60.00 3.00 C53.81 8.50 51.75 21.00 60.00 28.00Z', '#C49A4C'), ('M50.46 30.74 C53.49 21.25 45.78 12.50 38.27 11.23 C36.13 18.54 40.61 29.30 50.46 30.74Z', '#C49A4C'), ('M69.54 30.74 C79.39 29.30 83.87 18.54 81.73 11.23 C74.22 12.50 66.51 21.25 69.54 30.74Z', '#C49A4C'), ('M43.82 38.11 C41.68 29.72 31.97 26.82 25.85 29.34 C27.63 35.72 35.90 41.59 43.82 38.11Z', '#6FB3AC'), ('M76.18 38.11 C84.10 41.59 92.37 35.72 94.15 29.34 C88.03 26.82 78.32 29.72 76.18 38.11Z', '#6FB3AC')]
+
+def _bbox(d):
+    nums = [float(x) for x in re.findall(r'-?[\d.]+', d)]
+    pts = list(zip(nums[0::2], nums[1::2]))
+    # amostra as curvas cúbicas (M p0 C c1 c2 p3 C ...)
+    out = [pts[0]]; cur = pts[0]; rest = pts[1:]
+    for k in range(0, len(rest) - 2, 3):
+        c1, c2, p3 = rest[k], rest[k + 1], rest[k + 2]
+        for t in [i / 40 for i in range(41)]:
+            mt = 1 - t
+            out.append((mt**3*cur[0] + 3*mt*mt*t*c1[0] + 3*mt*t*t*c2[0] + t**3*p3[0], mt**3*cur[1] + 3*mt*mt*t*c1[1] + 3*mt*t*t*c2[1] + t**3*p3[1]))
+        cur = p3
+    xs = [a for a, b in out]; ys = [b for a, b in out]
+    return min(xs), min(ys), max(xs), max(ys)
+def _orig(d, px, py):
+    x0, y0, x1, y1 = _bbox(d)
+    return f'{(px - x0) / (x1 - x0) * 100:.1f}% {(py - y0) / (y1 - y0) * 100:.1f}%'
+
+def arvore():
+    # Símbolo oficial (identidade/final/svg/valorg-simbolo-negativo.svg): mesmas formas e cores, sem a transformação de grupo.
+    # Animação: o tronco (a pessoa) cresce, a cabeça aparece, as folhas brotam da pessoa e depois balançam numa brisa leve.
+    cx, cy, r, cf = ARVORE_HEAD
+    folhas = ''
+    for i, (d, c) in enumerate(ARVORE_LEAVES):
+        m = re.match(r'M([\d.]+) ([\d.]+)', d); bx, by = float(m.group(1)), float(m.group(2))
+        ouro = ' ouro' if c.upper() == '#C49A4C' else ''
+        folhas += (f'<g class="cresce c{i}" style="transform-origin:{_orig(d, float(cx), float(cy))}">'
+                   f'<path class="balanca b{i}{ouro}" style="transform-origin:{_orig(d, bx, by)}" d="{d}" fill="{c}"/></g>')
+    return (f'<svg class="vg-arvore" viewBox="20 -2 80 108" role="img" aria-label="Símbolo da Valor.G: uma pessoa de braços abertos, com folhas a crescer">'
+            f'<path class="tronco" d="{ARVORE_BODY[0]}" fill="{ARVORE_BODY[1]}"/><circle class="cabeca" cx="{cx}" cy="{cy}" r="{r}" fill="{cf}"/>{folhas}</svg>')
+
+def home():
+    return f'''<section class="hero dark"><div class="wrap"><div class="txt">
+<span class="olho">Estratégia &amp; Desenvolvimento de Capital Humano</span>
+<h1 class="h-display">Pessoas com estratégia. Resultados com valor.</h1>
+<p class="lead sub">Ajudamos empresas a transformar a gestão de pessoas numa vantagem competitiva e apoiamos profissionais a dar o próximo passo na carreira.</p>
+<div class="acts"><a class="btn btn-p" href="contacto.html">Marcar uma conversa</a><a class="btn btn-s" href="servicos.html">Conhecer os serviços</a></div></div>
+<div class="arvore">{arvore()}</div></div></section>
+{NUMEROS}
+<section><div class="wrap"><h2 class="h1">Para quem trabalhamos</h2><div class="dois">
+<div class="painel"><span class="olho">Para empresas</span><h3>Um departamento de RH estratégico, sem aumentar a estrutura</h3><p>Projectos pontuais ou acompanhamento contínuo, com a experiência de quem já dirigiu equipas de RH.</p><ul>
+{li_leaf("Contratar a pessoa certa para cada função")}{li_leaf("Organizar salários e benefícios")}{li_leaf("Desenvolver e reter a equipa")}</ul>
+<a class="btn btn-p" href="servicos.html#empresas">Soluções para empresas</a></div>
+<div class="painel"><span class="olho">Para particulares</span><h3>O seu próximo passo profissional, com quem conhece o mercado</h3><p>Orientação de carreira, currículo e preparação para entrevistas, com o olhar de quem recruta.</p><ul>
+{"".join(li_leaf(t) for k, t, d in PART)}</ul>
+<a class="btn btn-s" href="servicos.html#particulares">Soluções para particulares</a>
+<p><a class="lk2" href="candidatos.html">Procura emprego? Envie o seu CV</a></p></div></div></div></section>
+<section class="sand"><div class="wrap"><div class="cab"><div><span class="olho">O que fazemos</span><h2 class="h1">Soluções de RH à medida da sua organização</h2></div><a class="link" href="servicos.html">Ver todos os serviços</a></div>
+<div class="grupo-t"><h3>Para empresas</h3></div>{lista_num(SERV, "servicos.html")}
+<div class="grupo-t"><h3>Para particulares</h3></div>{lista_num(PART, "servicos.html")}</div></section>
+<section><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
+<section class="hist dark"><div class="wrap"><div class="foto" style="background:#245F5C">{PH_RETRATO}</div><div>
+<h2 class="h1">A Valor.G nasce dos 14 anos de experiência da fundadora em recursos humanos.</h2>
+<p class="lead sub" style="margin-top:20px">Gizela Carvalho começou como técnica e chegou à direcção de RH. Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais.</p>
+<ul class="sectores" aria-label="Sectores"><li>Serviços</li><li>Saúde</li><li>Seguros</li><li>Retalho</li></ul>
+<blockquote class="cit" style="margin:32px 0 0">“Valorizar as pessoas traz resultados.”{CIT_EXEMPLO}</blockquote>
+<p style="margin-top:28px"><a class="link" href="sobre.html">Conhecer a Valor.G</a></p></div></div></section>
+<section><div class="wrap"><h2 class="h1">O que nos guia</h2>{VALORES}</div></section>{CTA}'''
+
+def servicos():
+    idx = ('<span class="gt">Para empresas</span>' + ''.join(f'<a href="#{k}"{" class=on" if i == 0 else ""}>{t}</a>' for i, (k, t, d) in enumerate(SERV))
+           + '<span class="gt">Para particulares</span>' + ''.join(f'<a href="#{k}">{t}</a>' for k, t, d in PART))
+    def blocos(items):
+        return ''.join(f'<div class="sv" id="{k}"><div><span class="n">{n+1:02d}</span><h3 style="font:600 30px/1.2 var(--f-titulo)">{t}</h3><p>{d}</p></div><a class="btn btn-s btn-sm" href="contacto.html?area={k}">Pedir informação</a></div>' for n, (k, t, d) in enumerate(items))
+    def ac(items):
+        return ''.join(f'<details id="m-{k}"><summary>{n+1:02d} · {t}{ic("plus","ic mais")}{ic("minus","ic menos")}</summary><div class="c"><p>{d}</p>'
+                       f'<a class="btn btn-s" href="contacto.html?area={k}">Pedir informação</a></div></details>' for n, (k, t, d) in enumerate(items))
+    return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Serviços</p><h1 class="h-display">Serviços</h1>
+<p class="lead sub">Soluções de recursos humanos para empresas que querem crescer através das pessoas e para profissionais que querem dar o próximo passo. Escolha uma área para pedir informação.</p></div></div>
+<div class="wrap" style="padding-bottom:96px"><div class="svlay"><nav class="indice" aria-label="Serviços">{idx}</nav>
+<div class="blocos"><div class="grupo-sv" id="empresas"><h2>Para empresas</h2>{blocos(SERV)}</div><div class="grupo-sv" id="particulares"><h2>Para particulares</h2>{blocos(PART)}</div></div>
+<div class="acord"><h2 id="m-empresas">Para empresas</h2>{ac(SERV)}<h2 id="m-particulares">Para particulares</h2>{ac(PART)}</div></div></div>
+<section><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
+<section class="cta sand"><div class="wrap"><div><h2 class="h1">Não sabe por onde começar?</h2><p class="lead sub sem">Descreva a sua situação e indicamos o serviço mais adequado. A primeira conversa é sem compromisso.</p></div><a class="btn btn-p" href="contacto.html">Fale connosco</a></div></section>'''
+
+def sobre():
+    return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Sobre nós</p><h1 class="h-display">Sobre nós</h1>
+<p class="lead sub">A Valor.G é uma consultora de recursos humanos em Luanda que ajuda empresas a crescer através das pessoas e apoia profissionais na carreira.</p></div></div>
+{NUMEROS}
+<section class="hist dark"><div class="wrap"><div class="foto" style="background:#245F5C">{PH_RETRATO}</div><div>
+<h2 class="h1">A nossa história</h2>
+<p class="lead sub" style="margin-top:20px">A Valor.G nasce dos 14 anos de experiência da fundadora, Gizela Carvalho, em recursos humanos, nos sectores dos serviços, saúde, seguros e retalho. Começou como técnica e chegou à direcção de RH.</p>
+<p class="sub" style="margin-top:16px">Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais, e para mostrar que valorizar as pessoas traz resultados. A empresa está agora a dar os primeiros passos.</p>
+<blockquote class="cit" style="margin:28px 0 0;font-size:24px">Gizela Carvalho<footer>Fundadora e consultora de recursos humanos</footer></blockquote></div></div></section>
+<section><div class="wrap" style="display:grid;grid-template-columns:5fr 7fr;gap:80px" id="nome"><h2 class="h1">O nome</h2><div>
+<p class="lead">O valor das pessoas e o valor que elas trazem às empresas.</p>
+<p class="sub" style="margin-top:16px">O “G” é a marca pessoal da fundadora, Gizela, e lembra também gestão e gente.</p></div></div></section>
+<section class="sand"><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
+<section><div class="wrap"><h2 class="h1">O que nos guia</h2>{VALORES}</div></section>{CTA}'''
+
+def erro(id_):
+    return f'<p class="msg-erro" id="{id_}-erro" hidden>{ic("warning-circle")}<span></span></p>'
+def campo(id_, lab, tipo='text', opc=False, dica='', ac='', extra='', ta=False, sel=None):
+    d = f'<span class="dica" id="{id_}-dica">{dica}</span>' if dica else ''
+    desc = ' '.join(x for x in [f'{id_}-dica' if dica else '', f'{id_}-erro'] if x)
+    req = '' if opc else ' required'
+    if ta:
+        ctl = f'<textarea class="inp" id="{id_}" name="{id_}" aria-describedby="{desc}"{req}{extra}></textarea>'
+    elif sel is not None:
+        opts = ''.join((f'</optgroup><optgroup label="{v[1:]}">' if v.startswith('@') and v[1:] else ('</optgroup>' if v == '@' else f'<option value="{v}">{t}</option>')) for v, t in sel).replace('<option value="">Escolha uma área</option></optgroup>', '<option value="">Escolha uma área</option>', 1)
+        ctl = f'<select class="inp" id="{id_}" name="{id_}" aria-describedby="{desc}"{req}>{opts}</select>'
+    else:
+        ctl = f'<input class="inp" id="{id_}" name="{id_}" type="{tipo}" autocomplete="{ac or "off"}" aria-describedby="{desc}"{req}{extra}>'
+    o = ' <span class="opc">(opcional)</span>' if opc else ''
+    return f'<div class="campo" data-campo="{id_}"><label for="{id_}">{lab}{o}</label>{d}{erro(id_)}{ctl}</div>'
+def consent(id_, texto, opc=False):
+    req = '' if opc else ' required'
+    return (f'<div class="campo" data-campo="{id_}">{erro(id_)}<label class="cons"><input type="checkbox" id="{id_}" name="{id_}" aria-describedby="{id_}-erro"{req}>'
+            f'<span>{texto}</span></label></div>')
+RESUMO = '<div class="resumo" role="alert" tabindex="-1" hidden><h2></h2><ul></ul></div>'
+HONEY = '<div class="campo-oculto" aria-hidden="true"><label for="website">Não preencher</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>'
+CONS_E = 'Autorizo a Valor.G a tratar estes dados para responder a este pedido. Saiba como na <a href="privacidade.html">Política de privacidade</a>.'
+CONS_C = 'Autorizo a Valor.G a tratar estes dados para analisar esta candidatura. Saiba como na <a href="privacidade.html">Política de privacidade</a>.'
+CONS_C2 = '<span class="opc">(opcional)</span> Autorizo que a Valor.G guarde o meu CV durante <span class="ph">prazo a definir</span> para me contactar sobre oportunidades futuras.'
+AREAS = [('', 'Escolha uma área')] + [('@Para empresas', '')] + [(k, t) for k, t, s in SERV] + [('@Para particulares', '')] + [(k, t) for k, t, s in PART] + [('@', ''), ('outro', 'Outro assunto ou ainda não sei')]
+NOTA = '<p class="nota-demo">Nesta pré-visualização nada é enviado nem guardado.</p>'
+
+def contacto():
+    quem = ('<fieldset class="campo" data-campo="quem"><legend class="rot">Quem está a escrever?</legend>' + erro('quem') + '<div class="quem">'
+            '<label class="op"><input type="radio" name="quem" value="empresa" required checked><span class="rad"></span>Sou uma empresa</label>'
+            '<label class="op"><input type="radio" name="quem" value="particular"><span class="rad"></span>Sou particular</label></div>'
+            '<p class="dica" id="dica-cand" hidden style="margin-top:12px">Orientação de carreira, currículo ou entrevistas. Se procura emprego e quer só enviar o CV, use a <a href="candidatos.html">página Candidatos</a>.</p></fieldset>')
+    form = (f'<form class="form" id="f-contacto" novalidate data-tipo="pedido">{RESUMO}{quem}'
+            + campo('nome', 'Nome', ac='name')
+            + '<div class="dois-c">' + campo('email', 'Email', 'email', ac='email', dica='Por exemplo, nome@exemplo.com')
+            + campo('telefone', 'Telefone', 'tel', opc=True, ac='tel', dica='Com indicativo, por exemplo +244') + '</div>'
+            + f'<div id="bloco-empresa">{campo("empresa", "Empresa", ac="organization")}</div>'
+            + campo('area', 'Área de interesse', sel=AREAS, dica='Se veio da página Serviços, já está escolhida; pode mudar')
+            + campo('mensagem', 'Mensagem', ta=True) + consent('autoriza', CONS_E) + HONEY
+            + f'<div class="enviar"><button class="btn btn-p" type="submit">Enviar pedido</button><span class="nota">Os campos sem “(opcional)” são obrigatórios.</span></div>{NOTA}</form>')
+    ok = (f'<div class="form sucesso" id="ok-contacto" role="status" tabindex="-1" hidden><div class="ic">{ic_check()}</div><h2>Pedido enviado</h2>'
+          '<p>Obrigado, <span data-nome></span>. Recebemos o seu pedido e vamos responder para <span data-email></span> em até 2 dias úteis.</p>'
+          f'<p>Se for urgente, ligue para {TEL}.</p><div class="enviar"><a class="btn btn-s" href="index.html">Voltar ao início</a></div>{NOTA}</div>')
+    cont = (f'<aside class="contactos"><h2>Outros contactos</h2><dl><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>'
+            f'<dt>Telefone e WhatsApp</dt><dd><a href="tel:{TEL_H}">{TEL}</a> · <a href="https://wa.me/{TEL_H[1:]}">WhatsApp</a></dd>'
+            f'<dt>Morada</dt><dd>{MORADA}</dd><dt>Horário</dt><dd><span class="ph">horário a definir</span></dd></dl></aside>')
+    return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Fale connosco</p><h1 class="h-display">Fale connosco</h1>
+<p class="lead sub">Diga-nos se escreve em nome de uma empresa ou a título pessoal. A primeira conversa é sem compromisso e respondemos por email ou telefone em até 2 dias úteis.</p></div></div>
+<div class="wrap" style="padding-bottom:112px"><div class="flay"><div>{form}{ok}</div>{cont}</div></div>'''
+
+def ic_check():
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+def candidatos():
+    form = (f'<form class="form" id="f-cand" novalidate data-tipo="candidatura">{RESUMO}'
+            + campo('nome', 'Nome', ac='name')
+            + '<div class="dois-c">' + campo('email', 'Email', 'email', ac='email', dica='Por exemplo, nome@exemplo.com')
+            + campo('telefone', 'Telefone', 'tel', opc=True, ac='tel', dica='Com indicativo, por exemplo +244') + '</div>'
+            + campo('areaprof', 'Área profissional', dica='Por exemplo: contabilidade, enfermagem, vendas')
+            + f'<div class="campo" data-campo="cv"><span class="rot" id="cv-rot">CV</span><span class="dica" id="cv-dica">PDF ou Word, até 5 MB</span>{erro("cv")}'
+            f'<label class="anexo">{ic("upload-simple")}<span id="cv-txt"><b>Carregar CV</b> ou arraste o ficheiro para aqui</span>'
+            '<input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-labelledby="cv-rot" aria-describedby="cv-dica cv-erro" required></label></div>'
+            + campo('mensagem', 'Mensagem', opc=True, ta=True) + consent('autoriza', CONS_C) + consent('futuro', CONS_C2, opc=True) + HONEY
+            + f'<div class="enviar"><button class="btn btn-p" type="submit">Enviar candidatura</button><span class="nota">Os campos sem “(opcional)” são obrigatórios.</span></div>{NOTA}</form>')
+    ok = (f'<div class="form sucesso" id="ok-cand" role="status" tabindex="-1" hidden><div class="ic">{ic_check()}</div><h2>Obrigado, <span data-nome></span></h2>'
+          '<p>Recebemos a sua candidatura e vamos analisá-la. Se houver uma vaga adequada ao seu perfil, contactamos por email ou telefone.</p>'
+          f'<p data-futuro hidden>Escolheu que guardemos o CV para oportunidades futuras durante <span class="ph">prazo a definir</span>. Pode pedir a eliminação através de {EMAIL}.</p>'
+          f'<div class="enviar"><a class="btn btn-s" href="index.html">Voltar ao início</a></div>{NOTA}</div>')
+    return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Candidatos</p><h1 class="h-display">Para quem procura emprego</h1>
+<p class="lead sub">Envie o seu CV. Quando houver uma oportunidade que combine com o seu perfil, entramos em contacto.</p></div></div>
+<section style="padding-top:0"><div class="wrap"><h2 class="h2">Como funciona</h2><ol class="passos">
+<li><b>Envie o seu CV</b><span>Preencha o formulário e anexe o CV em PDF ou Word.</span></li>
+<li><b>Analisamos a candidatura</b><span>Vemos se o seu perfil combina com as vagas em aberto.</span></li>
+<li><b>Contactamos se houver uma vaga</b><span>Ligamos ou escrevemos quando surgir uma oportunidade adequada.</span></li></ol>
+<h2 class="h2" style="margin-top:72px">Vagas</h2>
+<div class="vazio">{LEAF_G}<div><h3 class="h3">De momento não há vagas publicadas</h3><p class="sub" style="margin-top:6px">Pode enviar uma candidatura espontânea. Se autorizar, guardamos o CV para oportunidades futuras.</p></div></div></div></section>
+<section class="sand" id="candidatura"><div class="wrap"><div class="flay"><div><h2 class="h1" style="margin-bottom:8px">Enviar candidatura</h2>{form}{ok}</div>
+<aside class="contactos" style="padding-top:64px"><h2>Antes de enviar</h2><p class="sub" style="margin-top:14px">Use um CV actualizado, com contactos e experiência recente, em PDF ou Word.</p>
+<p class="sub" style="margin-top:14px">Só a equipa da Valor.G vê as candidaturas.</p><p class="sub" style="margin-top:14px">Quer ajuda com o CV ou com entrevistas? Veja os <a href="servicos.html#particulares">serviços para particulares</a>.</p></aside></div></div></section>'''
+
+def privacidade():
+    return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Política de privacidade</p><h1 class="h-display">Política de privacidade</h1>
+<p class="lead sub">Esta página vai explicar como a Valor.G trata os dados de quem pede informação e de quem envia candidaturas.</p></div></div>
+<div class="wrap texto" style="padding-bottom:112px"><p><span class="ph">Texto a preparar com um jurista</span>, de acordo com a Lei n.º 22/11 de Protecção de Dados Pessoais de Angola. Vai indicar quem é responsável pelos dados, para que servem, durante quanto tempo se guardam, quem os vê e como pedir para os ver, corrigir ou apagar.</p>
+<p>Enquanto isso, qualquer pedido sobre dados pessoais pode ser enviado para <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>'''
+
+PAGES = [('index', 'Consultoria de RH em Luanda para empresas e particulares | Valor.G', 'Consultora de recursos humanos em Luanda: recrutamento e selecção, estratégia de RH e processamento salarial para empresas; orientação de carreira, CV e entrevistas para particulares.', home, None, None),
+         ('servicos', 'Serviços de RH, recrutamento e orientação de carreira | Valor.G', 'Serviços de recursos humanos em Angola: estratégia de RH, recrutamento e selecção, formação, compensação, processamento salarial, orientação de carreira, revisão de currículo e preparação para entrevistas.', servicos, 'servicos', [('Serviços', SITE + '/servicos/')]),
+         ('sobre', 'Sobre nós: a fundadora Gizela Carvalho | Valor.G', 'A Valor.G Consultoria nasce dos 14 anos de experiência em recursos humanos da fundadora, Gizela Carvalho, nos sectores dos serviços, saúde, seguros e retalho.', sobre, 'sobre', [('Sobre nós', SITE + '/sobre/')]),
+         ('candidatos', 'Enviar CV e vagas de emprego em Luanda | Valor.G', 'Procura emprego em Angola? Envie o seu CV à Valor.G Consultoria e veja as vagas publicadas. Contactamos quando houver uma oportunidade para o seu perfil.', candidatos, 'candidatos', [('Candidatos', SITE + '/candidatos/')]),
+         ('contacto', 'Fale connosco: consultoria de RH em Talatona | Valor.G', 'Fale com a Valor.G Consultoria em Talatona, Luanda: +244 966 424 185 ou geral@valorg.ao. A primeira conversa é sem compromisso; respondemos em até 2 dias úteis.', contacto, 'contacto', [('Fale connosco', SITE + '/contacto/')]),
+         ('privacidade', 'Política de privacidade | Valor.G Consultoria', 'Como a Valor.G Consultoria trata os dados pessoais de quem pede informação e de quem envia candidaturas.', privacidade, None, [('Política de privacidade', SITE + '/privacidade/')])]
+
+HTACCESS = r'''# Valor.G — Apache (cPanel Host2Africa)
+Options -Indexes
+DirectoryIndex index.html index.php
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.valorg\.ao$ [NC]
+RewriteRule ^ https://valorg.ao%{REQUEST_URI} [L,R=301]
+ErrorDocument 404 /404.html
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'"
+  ROBOTS_HEADER
+  <FilesMatch "\.(css|js|svg|png|ico|ttf|woff2|webp)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>
+AddType font/woff2 .woff2
+'''
+
+def nao_encontrada():
+    return f'''<div class="intro"><div class="wrap"><h1 class="h-display">Página não encontrada</h1>
+<p class="lead sub">O endereço pode ter mudado. Volte ao início ou veja os serviços.</p><div class="acts"><a class="btn btn-p" href="/">Ir para o início</a><a class="btn btn-s" href="/servicos/">Ver serviços</a></div></div></div><div style="height:80px"></div>'''
+
+if __name__ == '__main__':
+    for slug, t, d, f, cur, crumbs in PAGES:
+        dest = OUT / 'index.html' if slug == 'index' else OUT / slug / 'index.html'
+        dest.parent.mkdir(exist_ok=True)
+        dest.write_text(limpa(doc(t, d, f(), cur, slug, crumbs)))
+    h = limpa(doc('Página não encontrada | Valor.G Consultoria', 'Esta página não existe.', nao_encontrada(), None, 'index', None))
+    h = h.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">')
+    h = re.sub(r'<link rel="canonical"[^>]*>', '', h); h = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)
+    (OUT / '404.html').write_text(h)
+    import painel
+    (OUT / 'painel').mkdir(exist_ok=True)
+    (OUT / 'painel' / 'index.html').write_text(limpa(painel.page(LOGO, ic)))
+    pub = [sl for sl, *_ in PAGES]
+    (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        ''.join(f'  <url><loc>{url(sl)}</loc><lastmod>2026-12-20</lastmod></url>\n' for sl in pub) + '</urlset>\n')
+    (OUT / 'robots.txt').write_text(('User-agent: *\nDisallow: /painel/\nDisallow: /api/\n' if LANCADO else
+        '# Antes do lançamento: não indexar. No lançamento troca por "Disallow: /painel/" e "Disallow: /api/".\nUser-agent: *\nDisallow: /\n')
+        + f'\nSitemap: {SITE}/sitemap.xml\n')
+    (OUT / '.htaccess').write_text(HTACCESS.replace('ROBOTS_HEADER', '' if LANCADO else 'Header always set X-Robots-Tag "noindex, nofollow"'))
+    for old in ['servicos.html', 'sobre.html', 'candidatos.html', 'contacto.html', 'privacidade.html', 'painel.html']:
+        (OUT / old).unlink(missing_ok=True)
+    print('ok', sorted(str(p.relative_to(OUT)) for p in OUT.rglob('*') if p.is_file() and 'fonts' not in str(p)))
