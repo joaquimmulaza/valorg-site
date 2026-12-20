@@ -22,7 +22,7 @@
         if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    document.querySelectorAll('.sv').forEach(function (s) { io.observe(s); });
+    document.querySelectorAll('.sv, .sv2').forEach(function (s) { io.observe(s); });
   }
   // Âncora de serviço no telemóvel abre o item do acordeão
   var mh = location.hash && document.getElementById('m-' + location.hash.slice(1));

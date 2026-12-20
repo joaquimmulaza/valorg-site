@@ -31,22 +31,35 @@ def crown(teal='#6FB3AC'):
     return '<svg viewBox="24 1 72 42" aria-hidden="true">' + ''.join(
         f'<path class="f f{i}" d="{L[k][0]}" fill="{L[k][1]}"/>' for i, k in enumerate(order)) + '</svg>'
 
-SERV = [('estrategia', 'Estratégia de RH', 'Alinhar as pessoas aos objectivos do negócio, com políticas, indicadores e um plano claro.'),
- ('recrutamento', 'Recrutamento e selecção', 'Encontrar as pessoas certas, com processos rigorosos e avaliação de competências, do perfil à integração.'),
- ('desenvolvimento', 'Desenvolvimento de pessoas', 'Formação, avaliação de desempenho e planos de carreira que fazem crescer o talento.'),
- ('organizacional', 'Desenvolvimento organizacional', 'Estrutura, funções, clima e cultura organizacional preparados para o crescimento.'),
- ('compensacao', 'Compensação e benefícios', 'Tabelas salariais justas e competitivas e pacotes de benefícios que retêm talento.'),
- ('salarios', 'Processamento salarial', 'Processamento de salários rigoroso e dentro dos prazos, de acordo com a legislação angolana.'),
- ('administracao', 'Administração de RH', 'Gestão administrativa de cada colaborador, contratos e obrigações legais, para que se concentre no negócio.')]
-PART = [('carreira', 'Orientação de carreira', 'Uma conversa estruturada para perceber onde está, o que quer e qual o próximo passo profissional.'),
- ('curriculo', 'Revisão de currículo', 'Um CV claro e actual, revisto com o olhar de quem recruta.'),
- ('entrevistas', 'Preparação para entrevistas', 'Treino de entrevista com perguntas reais e conselhos práticos para se apresentar com confiança.')]
+SERV = [('estrategia', 'Estratégia de RH', 'Traduzimos a estratégia da empresa num plano de RH concreto, com prioridades, políticas e indicadores que a direcção acompanha.'),
+ ('organizacional', 'Desenvolvimento organizacional', 'Diagnosticamos a estrutura, as funções e a cultura e desenhamos o modelo organizacional que sustenta o crescimento e a mudança.'),
+ ('recrutamento', 'Recrutamento e selecção', 'Definimos o perfil a partir do que a função tem de entregar e avaliamos competências com método, da atracção à integração.'),
+ ('desenvolvimento', 'Desenvolvimento de pessoas', 'Desenhamos modelos de competências, avaliação de desempenho e planos de carreira e sucessão ligados aos objectivos do negócio.'),
+ ('compensacao', 'Compensação e benefícios', 'Desenhamos a política salarial, a estrutura de funções e os benefícios com base no mercado e na capacidade da empresa.'),
+ ('salarios', 'Processamento salarial', 'Organizamos o processo salarial com controlos, calendário e relatórios para a gestão, de acordo com a legislação angolana.'),
+ ('administracao', 'Administração de RH', 'Revemos processos, contratos-tipo e obrigações legais e criamos procedimentos que dão segurança à empresa e aos colaboradores.')]
+PART = [('carreira', 'Orientação de carreira', 'Analisamos o seu percurso, as suas competências e os seus objectivos e definimos um plano de carreira realista para o mercado angolano.'),
+ ('curriculo', 'Revisão de currículo', 'Reestruturamos o CV para evidenciar resultados e competências, com o olhar de quem recruta.'),
+ ('entrevistas', 'Preparação para entrevistas', 'Simulamos entrevistas com perguntas reais e trabalhamos a forma de apresentar a sua experiência e o seu valor.')]
+# área: (pilar, título de benefício, resultado)
+DET = {
+ 'estrategia': ('Estratégia e organização', 'Pessoas alinhadas com os objectivos do negócio', 'decisões sobre pessoas baseadas em dados e ligadas às metas da empresa.'),
+ 'organizacional': ('Estratégia e organização', 'Uma organização preparada para crescer', 'papéis claros, equipas alinhadas e uma cultura que apoia a estratégia.'),
+ 'recrutamento': ('Atrair e desenvolver talento', 'As pessoas certas, à primeira', 'menos contratações erradas e menos tempo com funções por preencher.'),
+ 'desenvolvimento': ('Atrair e desenvolver talento', 'Talento que cresce dentro de casa', 'equipas mais produtivas, líderes preparados e menos saídas de pessoas-chave.'),
+ 'compensacao': ('Reconhecer e gerir com rigor', 'Pagar de forma justa, competitiva e sustentável', 'custos com pessoal sob controlo e mais capacidade de atrair e reter talento.'),
+ 'salarios': ('Reconhecer e gerir com rigor', 'Salários certos, sempre a tempo', 'menos erros e riscos legais e informação fiável sobre o custo das pessoas.'),
+ 'administracao': ('Reconhecer e gerir com rigor', 'Uma gestão de pessoas organizada e em conformidade', 'menos risco laboral e uma base de RH pronta para inspecções e auditorias.'),
+ 'carreira': ('Para particulares', 'Um plano claro para o próximo passo', 'decisões de carreira com direcção e prioridades.'),
+ 'curriculo': ('Para particulares', 'Um CV que mostra o seu valor', 'uma candidatura que se destaca na triagem.'),
+ 'entrevistas': ('Para particulares', 'Chegar à entrevista preparado', 'mais segurança e clareza diante de quem decide.')}
+PILARES = ['Estratégia e organização', 'Atrair e desenvolver talento', 'Reconhecer e gerir com rigor']
 NAV = [('sobre', 'Sobre nós'), ('servicos', 'Serviços'), ('candidatos', 'Candidatos'), ('contacto', 'Fale connosco')]
 TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.1 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.2 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -122,7 +135,7 @@ PASSOS = '''<ol class="passos trab">
 <li><b>Proposta à medida</b><span>Plano de acção com objectivos, prazos e indicadores claros.</span></li>
 <li><b>Implementação e acompanhamento</b><span>Executamos consigo e medimos o impacto nas pessoas e no negócio.</span></li></ol>'''
 def lista_num(items, base):
-    return '<ul class="servs num">' + ''.join(f'<li><b><a href="{base}#{k}">{t}</a></b><span>{d}</span></li>' for k, t, d in items) + '</ul>'
+    return '<ul class="servs num">' + ''.join(f'<li><b><a href="{base}#{k}">{t}</a></b><span><strong class="tb">{DET[k][1]}.</strong> {d}</span></li>' for k, t, d in items) + '</ul>'
 CIT_EXEMPLO = '<span class="ph-nota">Citação de exemplo, a validar com a Gizela</span>'
 
 ARVORE_BODY=('M60 64.5 C66 54 80 40.5 94 40 C78 53 64.4 72 64.4 86 C64.4 97 68 103.6 77 104 L43 104 C52 103.6 55.599999999999994 97 55.6 86 C55.599999999999994 72 42 53 26 40 C40 40.5 54 54 60 64.5Z', '#F7F3EC')
@@ -187,21 +200,28 @@ def home():
 <p style="margin-top:28px"><a class="link" href="sobre.html">Conhecer a Valor.G</a></p></div></div></section>
 <section><div class="wrap"><h2 class="h1">O que nos guia</h2>{VALORES}</div></section>{CTA}'''
 
+def _cartao(k, t, d, n):
+    pilar, tit, res = DET[k]
+    return (f'<article class="sv2" id="{k}"><span class="area">{t}</span><h4>{tit}</h4><p>{d}</p>'
+            f'<p class="res">{ic("check-circle")}<span><b>Resultado:</b> {res}</span></p>'
+            f'<a class="lk2" href="contacto.html?area={k}" aria-label="Pedir informação sobre {t}">Pedir informação</a></article>')
 def servicos():
     idx = ('<span class="gt">Para empresas</span>' + ''.join(f'<a href="#{k}"{" class=on" if i == 0 else ""}>{t}</a>' for i, (k, t, d) in enumerate(SERV))
            + '<span class="gt">Para particulares</span>' + ''.join(f'<a href="#{k}">{t}</a>' for k, t, d in PART))
-    def blocos(items):
-        return ''.join(f'<div class="sv" id="{k}"><div><span class="n">{n+1:02d}</span><h3 style="font:600 30px/1.2 var(--f-titulo)">{t}</h3><p>{d}</p></div><a class="btn btn-s btn-sm" href="contacto.html?area={k}">Pedir informação</a></div>' for n, (k, t, d) in enumerate(items))
-    def ac(items):
-        return ''.join(f'<details id="m-{k}"><summary>{n+1:02d} · {t}{ic("plus","ic mais")}{ic("minus","ic menos")}</summary><div class="c"><p>{d}</p>'
-                       f'<a class="btn btn-s" href="contacto.html?area={k}">Pedir informação</a></div></details>' for n, (k, t, d) in enumerate(items))
-    return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Serviços</p><h1 class="h-display">Serviços</h1>
-<p class="lead sub">Soluções de recursos humanos para empresas que querem crescer através das pessoas e para profissionais que querem dar o próximo passo. Escolha uma área para pedir informação.</p></div></div>
+    emp = ''
+    for n, pil in enumerate(PILARES):
+        cards = ''.join(_cartao(k, t, d, 0) for k, t, d in SERV if DET[k][0] == pil)
+        emp += f'<div class="pilar"><h3><span class="n">{n+1:02d}</span>{pil}</h3><div class="cartoes">{cards}</div></div>'
+    part = '<div class="cartoes">' + ''.join(_cartao(k, t, d, 0) for k, t, d in PART) + '</div>'
+    return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Serviços</p><h1 class="h-display">Gestão de pessoas com estratégia</h1>
+<p class="lead sub">Projectos à medida ou acompanhamento contínuo, para empresas que querem ligar as pessoas aos resultados do negócio e para profissionais que querem dar o próximo passo.</p></div></div>
 <div class="wrap" style="padding-bottom:96px"><div class="svlay"><nav class="indice" aria-label="Serviços">{idx}</nav>
-<div class="blocos"><div class="grupo-sv" id="empresas"><h2>Para empresas</h2>{blocos(SERV)}</div><div class="grupo-sv" id="particulares"><h2>Para particulares</h2>{blocos(PART)}</div></div>
-<div class="acord"><h2 id="m-empresas">Para empresas</h2>{ac(SERV)}<h2 id="m-particulares">Para particulares</h2>{ac(PART)}</div></div></div>
-<section><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
-<section class="cta sand"><div class="wrap"><div><h2 class="h1">Não sabe por onde começar?</h2><p class="lead sub sem">Descreva a sua situação e indicamos o serviço mais adequado. A primeira conversa é sem compromisso.</p></div><a class="btn btn-p" href="contacto.html">Fale connosco</a></div></section>'''
+<div><div class="grupo-sv" id="empresas"><span class="olho">Para empresas</span><h2>Soluções que ligam as pessoas aos resultados do negócio</h2>
+<p class="sub intro-g">Cada serviço parte de um diagnóstico da sua organização e termina com resultados que se medem.</p>{emp}</div>
+<div class="grupo-sv" id="particulares"><span class="olho">Para particulares</span><h2>O seu próximo passo profissional, com quem conhece o mercado</h2>
+<p class="sub intro-g">Acompanhamento individual, com o olhar de quem recruta e dirigiu equipas de RH.</p>{part}</div></div></div></div>
+<section class="sand"><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
+<section class="cta"><div class="wrap"><div><h2 class="h1">Não sabe por onde começar?</h2><p class="lead sub sem">Descreva a situação da sua organização e indicamos o caminho mais adequado. A primeira conversa é sem compromisso.</p></div><a class="btn btn-p" href="contacto.html">Fale connosco</a></div></section>'''
 
 def sobre():
     return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Sobre nós</p><h1 class="h-display">Sobre nós</h1>

@@ -393,3 +393,30 @@ h3,h4,.h3{font-family:var(--f-sub);font-weight:700;letter-spacing:0;line-height:
 @keyframes vg-brisa{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
 @media (prefers-reduced-motion:reduce){.vg-arvore *{animation:none!important}}
 @media (max-width:960px){.hero .arvore{margin-top:24px}.vg-arvore{max-width:240px}}
+
+/* ===== v2.2: serviços estratégicos por pilar ===== */
+.grupo-sv>h2{font-size:38px;padding:0 0 12px;max-width:20em}
+.intro-g{max-width:40em;margin-bottom:8px}
+.pilar{margin-top:48px}
+.pilar h3{display:flex;align-items:baseline;gap:14px;font:600 26px/1.25 var(--f-titulo);padding-bottom:18px;border-bottom:1px solid var(--linha)}
+.pilar h3 .n{font:600 26px/1 var(--f-titulo);color:var(--ouro-texto)}
+.cartoes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
+.grupo-sv#particulares .cartoes{margin-top:32px}
+.sv2{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-3);padding:28px;display:flex;flex-direction:column;scroll-margin-top:110px}
+.sv2 .area{font:700 12px/1.4 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;color:var(--agua-escuro)}
+.sv2 h4{font:600 22px/1.25 var(--f-titulo);margin-top:10px}
+.sv2 p{margin-top:10px;color:var(--tinta-2);font-size:16px}
+.sv2 .res{display:flex;gap:10px;align-items:flex-start;margin-top:auto;padding-top:16px;border-top:1px solid var(--linha);color:var(--tinta)}
+.sv2 p+.res{margin-top:18px}
+.sv2 .res .ic{color:var(--agua-escuro);width:20px;height:20px;margin-top:2px}
+.sv2 .lk2{margin-top:16px;font-weight:600;align-self:flex-start}
+.servs .tb{display:block;font-weight:700;color:var(--tinta);margin-bottom:2px}
+@media (max-width:960px){
+  .indice{display:none}
+  .grupo-sv>h2{font-size:30px}
+  .cartoes{grid-template-columns:1fr;gap:14px}
+  .sv2{padding:22px 20px}
+  .pilar{margin-top:36px}
+  .pilar h3{font-size:22px}.pilar h3 .n{font-size:22px}
+  .blocos{display:block}
+}
