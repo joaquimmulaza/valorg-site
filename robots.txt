@@ -1,0 +1,5 @@
+# Antes do lançamento: não indexar. No lançamento troca por "Disallow: /painel/" e "Disallow: /api/".
+User-agent: *
+Disallow: /
+
+Sitemap: https://valorg.ao/sitemap.xml
