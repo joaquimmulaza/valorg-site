@@ -572,3 +572,6 @@ h1,h2,h3,h4{font-weight:500;line-height:1.12;letter-spacing:-.01em}
   .cta-t .btn{display:block}
 }
 @media (max-width:640px){.rs-grid{grid-template-columns:1fr}}
+/* citação/assinatura fora de fundo escuro (A nossa história, v2.11): texto com contraste no fundo claro */
+section:not(.dark) .cit{color:var(--tinta)}
+section:not(.dark) .cit footer{color:var(--tinta-2)}
