@@ -66,7 +66,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.10 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.11 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -115,8 +115,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=2.10">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=2.10" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=2.11">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=2.11" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -186,7 +186,43 @@ def arvore():
     return (f'<svg class="vg-arvore" viewBox="20 -2 80 108" role="img" aria-label="Símbolo da Valor.G: uma pessoa de braços abertos, com folhas a crescer">'
             f'<path class="tronco" d="{ARVORE_BODY[0]}" fill="{ARVORE_BODY[1]}"/><circle class="cabeca" cx="{cx}" cy="{cy}" r="{r}" fill="{cf}"/>{folhas}</svg>')
 
+# Blocos que saíram da página inicial na v2.11 (pedido da Gizela, 21/12/2026: inicial curta).
+# O texto é o mesmo, aprovado; só mudou de página.
+PARA_QUEM = f'''<section class="pq"><div class="wrap"><span class="olho">Para quem trabalhamos</span><h2 class="h1">Para empresas que querem crescer e profissionais que querem avançar</h2><div class="dois">
+<div class="painel" id="para-empresas"><span class="olho">Para empresas</span><h3>O RH de que a sua empresa precisa, quando precisa.</h3>
+<p>Soluções estratégicas e integradas de Recursos Humanos, ajustadas à realidade e às prioridades do seu negócio, seja qual for a dimensão ou o sector.</p>
+<p>Uma equipa de especialistas para gerir, estruturar e desenvolver o seu capital humano, sem os custos fixos de um departamento interno.</p>
+<p><b style="color:var(--tinta)">Mais estratégia, mais flexibilidade e mais valor para o seu negócio.</b></p><ul>
+{li_leaf("Contratações certas à primeira, sem o custo de um erro")}{li_leaf("Salários e benefícios justos, competitivos e sustentáveis")}{li_leaf("Equipas motivadas, que ficam e fazem crescer o negócio")}</ul>
+<p style="margin:-12px 0 24px">Projecto pontual ou acompanhamento mensal: escolha o que se ajusta à fase da sua empresa.</p>
+<a class="btn btn-p" href="contacto.html?quem=empresa">Pedir proposta à medida</a></div>
+<div class="painel" id="para-profissionais"><span class="olho">Para profissionais</span><h3>O seu próximo passo, com quem está do outro lado da mesa</h3><p>Veja a sua candidatura pelos olhos de quem decide a contratação.</p><ul>
+{li_leaf("Orientação de carreira")}{li_leaf("Currículo que se destaca")}{li_leaf("Preparação para entrevistas")}</ul>
+<a class="btn btn-s" href="contacto.html?area=carreira">Marcar sessão de carreira</a></div></div></div></section>'''
+APRESENTACAO = f'''<section class="hist dark"><div class="wrap"><div class="foto retrato">{PH_RETRATO}</div><div>
+<h2 class="h1">A Valor.G existe para provar que valorizar as pessoas traz resultados.</h2>
+<p class="lead sub" style="margin-top:20px">Levamos às empresas e aos profissionais 14 anos de experiência em recursos humanos, com soluções práticas, próximas e orientadas para o negócio.</p>
+<p class="sect-t">Experiência em:</p>
+<ul class="sectores" aria-label="Experiência em"><li>Serviços</li><li>Saúde</li><li>Seguros</li><li>Retalho</li><li>Construção</li></ul>
+<blockquote class="cit" style="margin:32px 0 0">“Quando as pessoas crescem, o negócio cresce com elas.”<footer>Gizela Carvalho, fundadora</footer></blockquote></div></div></section>'''
+
+def _porta(cls, icone, olho, tit, frase, itens, href, rotulo):
+    lis = ''.join(f'<li>{ic("check", "ic-v")}<span>{t}</span></li>' for t in itens)
+    return (f'<a class="porta {cls}" href="{href}"><span class="porta-ic">{ic(icone)}</span><span class="olho">{olho}</span>'
+            f'<h3>{tit}</h3><p>{frase}</p><ul>{lis}</ul><span class="porta-lk">{rotulo}{ic("arrow-right", "ic-seta")}</span></a>')
+
+def _resumo():
+    cols = ''
+    for n, pil in enumerate(PILARES):
+        lis = ''.join(f'<li><a href="servicos.html#{k}">{t}{ic("arrow-right", "ic-seta")}</a></li>' for k, t, d in _ordem_pilar(pil))
+        cols += f'<div class="rs-col"><span class="rs-n">{n+1:02d}</span><h3>{pil}</h3><ul>{lis}</ul></div>'
+    lis = ''.join(f'<li><a href="servicos.html#{k}">{t}{ic("arrow-right", "ic-seta")}</a></li>' for k, t, d in PART)
+    cols += f'<div class="rs-col rs-part"><span class="rs-n">{ic("users")}</span><h3>Para particulares</h3><ul>{lis}</ul></div>'
+    return f'<div class="rs-grid">{cols}</div>'
+
 def home():
+    # v2.11: página inicial curta (NN/g: proposta de valor no topo, pontos de partida para as tarefas principais;
+    # o resto vive em Serviços e Sobre nós). Um só botão principal por ecrã.
     return f'''<section class="hero dark"><div class="wrap"><div class="txt">
 <span class="olho">Estratégia &amp; Desenvolvimento de Capital Humano</span>
 <h1 class="h-display">Pessoas com estratégia. Resultados com valor.</h1>
@@ -194,29 +230,19 @@ def home():
 <div class="acts"><a class="btn btn-p" href="contacto.html">Marcar uma conversa</a><a class="btn btn-s" href="servicos.html">Conhecer os serviços</a></div></div>
 <div class="copa"><div class="folhas">{crown()}</div><div class="foto">{PH_FOTO}</div></div></div></section>
 {NUMEROS}
-<section><div class="wrap"><span class="olho">Para quem trabalhamos</span><h2 class="h1">Para empresas que querem crescer e profissionais que querem avançar</h2><div class="dois">
-<div class="painel"><span class="olho">Para empresas</span><h3>O RH de que a sua empresa precisa, quando precisa.</h3>
-<p>Soluções estratégicas e integradas de Recursos Humanos, ajustadas à realidade e às prioridades do seu negócio, seja qual for a dimensão ou o sector.</p>
-<p>Uma equipa de especialistas para gerir, estruturar e desenvolver o seu capital humano, sem os custos fixos de um departamento interno.</p>
-<p><b style="color:var(--tinta)">Mais estratégia, mais flexibilidade e mais valor para o seu negócio.</b></p><ul>
-{li_leaf("Contratações certas à primeira, sem o custo de um erro")}{li_leaf("Salários e benefícios justos, competitivos e sustentáveis")}{li_leaf("Equipas motivadas, que ficam e fazem crescer o negócio")}</ul>
-<p style="margin:-12px 0 24px">Projecto pontual ou acompanhamento mensal: escolha o que se ajusta à fase da sua empresa.</p>
-<a class="btn btn-p" href="contacto.html?quem=empresa">Pedir proposta à medida</a></div>
-<div class="painel"><span class="olho">Para profissionais</span><h3>O seu próximo passo, com quem está do outro lado da mesa</h3><p>Veja a sua candidatura pelos olhos de quem decide a contratação.</p><ul>
-{li_leaf("Orientação de carreira")}{li_leaf("Currículo que se destaca")}{li_leaf("Preparação para entrevistas")}</ul>
-<a class="btn btn-s" href="contacto.html?area=carreira">Marcar sessão de carreira</a></div></div></div></section>
-<section class="sand"><div class="wrap"><div class="cab"><div><span class="olho">O que fazemos</span><h2 class="h1">Soluções de RH à medida da sua organização</h2></div><a class="link" href="servicos.html">Ver todos os serviços</a></div>
-<div class="grupo-t"><h3>Para empresas</h3></div>{lista_num(SERV, "servicos.html")}
-<div class="grupo-t"><h3>Para particulares</h3></div>{lista_num(PART, "servicos.html")}</div></section>
-<section><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
-<section class="hist dark"><div class="wrap"><div class="foto retrato">{PH_RETRATO}</div><div>
-<h2 class="h1">A Valor.G existe para provar que valorizar as pessoas traz resultados.</h2>
-<p class="lead sub" style="margin-top:20px">Levamos às empresas e aos profissionais 14 anos de experiência em recursos humanos, com soluções práticas, próximas e orientadas para o negócio.</p>
-<p class="sect-t">Experiência em:</p>
-<ul class="sectores" aria-label="Experiência em"><li>Serviços</li><li>Saúde</li><li>Seguros</li><li>Retalho</li><li>Construção</li></ul>
-<blockquote class="cit" style="margin:32px 0 0">“Quando as pessoas crescem, o negócio cresce com elas.”<footer>Gizela Carvalho, fundadora</footer></blockquote>
-<p style="margin-top:28px"><a class="link" href="sobre.html">Conhecer a Valor.G</a></p></div></div></section>
-<section><div class="wrap"><h2 class="h1">O que nos guia</h2>{VALORES}</div></section>{CTA}'''
+<section class="portas-s"><div class="wrap"><div class="cab-c"><span class="olho">Para quem trabalhamos</span><h2 class="h1">Para empresas que querem crescer e profissionais que querem avançar</h2></div>
+<div class="portas">
+{_porta("p-emp", "briefcase", "Para empresas", "O RH de que a sua empresa precisa, quando precisa.", "Soluções estratégicas e integradas de Recursos Humanos, ajustadas à realidade e às prioridades do seu negócio, seja qual for a dimensão ou o sector.", ["Contratações certas à primeira, sem o custo de um erro", "Salários e benefícios justos, competitivos e sustentáveis", "Equipas motivadas, que ficam e fazem crescer o negócio"], "servicos.html#empresas", "Ver serviços para empresas")}
+{_porta("p-part", "user-plus", "Para profissionais", "O seu próximo passo, com quem está do outro lado da mesa", "Veja a sua candidatura pelos olhos de quem decide a contratação.", ["Orientação de carreira", "Currículo que se destaca", "Preparação para entrevistas"], "servicos.html#particulares", "Ver serviços para particulares")}
+</div></div></section>
+<section class="sand rs-s"><div class="wrap"><div class="cab"><div><span class="olho">O que fazemos</span><h2 class="h1">Soluções de RH à medida da sua organização</h2></div><a class="link lk-seta" href="servicos.html">Ver todos os serviços{ic("arrow-right", "ic-seta")}</a></div>
+{_resumo()}</div></section>
+<section class="cta-f"><div class="wrap"><div class="cta-box dark"><div class="cta-t"><h2 class="h1">Vamos valorizar o capital humano da sua organização?</h2>
+<p class="lead sub">A primeira conversa é sem compromisso.</p><div class="acts"><a class="btn btn-p" href="contacto.html">Fale connosco</a></div></div>
+<ul class="cta-ct" aria-label="Contactos">
+<li><a href="tel:{TEL_H}">{ic("phone")}<span><small>Telefone</small>{TEL}</span></a></li>
+<li><a href="https://wa.me/{TEL_H[1:]}">{ic("whatsapp-logo")}<span><small>WhatsApp</small>{TEL}</span></a></li>
+<li><a href="mailto:{EMAIL}">{ic("envelope-simple")}<span><small>Email</small>{EMAIL}</span></a></li></ul></div></div></section>'''
 
 def _cartao(k, t, d, n):
     pilar, tit, res = DET[k]
@@ -248,6 +274,7 @@ def servicos():
     part = '<div class="cartoes">' + ''.join(_cartao(k, t, d, 0) for k, t, d in PART) + '</div>'
     return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Serviços</p><h1 class="h-display">Gestão de pessoas com estratégia</h1>
 <p class="lead sub">Projectos à medida ou acompanhamento contínuo, para empresas que querem ligar as pessoas aos resultados do negócio e para profissionais que querem dar o próximo passo.</p></div></div>
+{PARA_QUEM}
 <div class="wrap" style="padding-bottom:96px"><div class="svlay"><nav class="indice" aria-label="Serviços">{idx}</nav>
 <div><div class="grupo-sv" id="empresas"><span class="olho">Para empresas</span><h2>Soluções que ligam as pessoas aos resultados do negócio</h2>
 <p class="sub intro-g">Cada serviço parte de um diagnóstico da sua organização e termina com resultados que se medem.</p>{emp}</div>
@@ -260,12 +287,12 @@ def sobre():
     return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Sobre nós</p><h1 class="h-display">Sobre nós</h1>
 <p class="lead sub">A Valor.G é uma consultora de recursos humanos em Luanda que ajuda empresas a crescer através das pessoas e apoia profissionais na carreira.</p></div></div>
 {NUMEROS}
-<section class="hist dark"><div class="wrap"><div class="foto retrato">{PH_RETRATO}</div><div>
-<h2 class="h1">A nossa história</h2>
-<p class="lead sub" style="margin-top:20px">A Valor.G nasce dos 14 anos de experiência da fundadora, Gizela Carvalho, em recursos humanos, nos sectores dos serviços, saúde, seguros, retalho e construção. Começou como técnica e chegou à direcção de RH.</p>
+{APRESENTACAO}
+<section><div class="wrap duas-c"><h2 class="h1">A nossa história</h2><div>
+<p class="lead sub">A Valor.G nasce dos 14 anos de experiência da fundadora, Gizela Carvalho, em recursos humanos, nos sectores dos serviços, saúde, seguros, retalho e construção. Começou como técnica e chegou à direcção de RH.</p>
 <p class="sub" style="margin-top:16px">Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais, e para mostrar que valorizar as pessoas traz resultados. A empresa está agora a dar os primeiros passos.</p>
 <blockquote class="cit" style="margin:28px 0 0;font-size:24px">Gizela Carvalho<footer>Fundadora e consultora de recursos humanos</footer></blockquote></div></div></section>
-<section><div class="wrap" style="display:grid;grid-template-columns:5fr 7fr;gap:80px" id="nome"><h2 class="h1">O significado do nome</h2><div>
+<section style="padding-top:0"><div class="wrap duas-c" id="nome"><h2 class="h1">O significado do nome</h2><div>
 <p class="lead">Valorizamos as pessoas para que elas gerem valor para o negócio.</p>
 <p class="sub" style="margin-top:16px">O “G” representa o compromisso pessoal da fundadora, com cada projecto, e também a gestão e a gente que estão no centro de tudo o que fazemos.</p></div></div></section>
 <section class="sand"><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
