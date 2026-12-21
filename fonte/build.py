@@ -66,7 +66,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.8 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.9 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -115,8 +115,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=2.8">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=2.8" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=2.9">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=2.9" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -213,7 +213,7 @@ def home():
 <h2 class="h1">A Valor.G nasce dos 14 anos de experiência da fundadora em recursos humanos.</h2>
 <p class="lead sub" style="margin-top:20px">Gizela Carvalho começou como técnica e chegou à direcção de RH. Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais.</p>
 <ul class="sectores" aria-label="Sectores"><li>Serviços</li><li>Saúde</li><li>Seguros</li><li>Retalho</li></ul>
-<blockquote class="cit" style="margin:32px 0 0">“Valorizar as pessoas traz resultados.”{CIT_EXEMPLO}</blockquote>
+<blockquote class="cit" style="margin:32px 0 0">“Quando as pessoas crescem, o negócio cresce com elas.”<footer>Gizela Carvalho, fundadora</footer></blockquote>
 <p style="margin-top:28px"><a class="link" href="sobre.html">Conhecer a Valor.G</a></p></div></div></section>
 <section><div class="wrap"><h2 class="h1">O que nos guia</h2>{VALORES}</div></section>{CTA}'''
 
