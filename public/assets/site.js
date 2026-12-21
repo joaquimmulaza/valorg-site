@@ -13,16 +13,30 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !folha.hidden) fecha(); });
   }
 
-  // Índice de serviços: marca a área visível
+  // Índice de serviços: marca o serviço escolhido ou o que está à vista.
+  // Os cartões ficam dois a dois na mesma linha, por isso na mesma altura escolhe-se o da esquerda,
+  // excepto se for o que se acabou de escolher no índice.
   var indice = document.querySelector('.indice');
-  if (indice && 'IntersectionObserver' in window) {
-    var links = indice.querySelectorAll('a');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+  if (indice) {
+    var links = Array.prototype.slice.call(indice.querySelectorAll('a'));
+    var alvos = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var escolhido = location.hash ? location.hash.slice(1) : '';
+    function marca(id) { links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); }); }
+    function actualiza() {
+      var linha = window.innerHeight * 0.35, melhor = null, topo = -Infinity;
+      alvos.forEach(function (el) {
+        if (!el) return;
+        var t = Math.round(el.getBoundingClientRect().top);
+        if (t <= linha && t > topo) { topo = t; melhor = el; }
+        else if (t <= linha && t === topo && el.id === escolhido) { melhor = el; }
       });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    document.querySelectorAll('.sv, .sv2').forEach(function (s) { io.observe(s); });
+      if (melhor) marca(melhor.id); else if (alvos[0]) marca(alvos[0].id);
+    }
+    links.forEach(function (a) { a.addEventListener('click', function () { escolhido = a.getAttribute('href').slice(1); marca(escolhido); }); });
+    var pend = false;
+    window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; actualiza(); }); } }, { passive: true });
+    window.addEventListener('hashchange', function () { escolhido = location.hash.slice(1); actualiza(); });
+    actualiza();
   }
   // Âncora de serviço no telemóvel abre o item do acordeão
   var mh = location.hash && document.getElementById('m-' + location.hash.slice(1));

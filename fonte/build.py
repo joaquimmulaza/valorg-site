@@ -66,7 +66,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.9 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.10 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -115,8 +115,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=2.9">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=2.9" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=2.10">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=2.10" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -141,8 +141,8 @@ VALORES = '''<div class="vals"><div><h3>Credibilidade</h3><p>Dizemos o que fazem
 CTA = f'''<section class="cta sand"><div class="wrap"><div><h2 class="h1">Vamos valorizar o capital humano da sua organização?</h2>
 <p class="lead sub sem">A primeira conversa é sem compromisso.</p></div><a class="btn btn-p" href="contacto.html">Fale connosco</a></div></section>'''
 NUMEROS = '''<section class="numeros" aria-label="A Valor.G em números"><div class="wrap"><ul>
-<li><b>14 anos</b><span>de experiência da fundadora em recursos humanos, da área técnica à direcção</span></li>
-<li><b>4 sectores</b><span>Serviços, saúde, seguros e retalho</span></li>
+<li><b>14 anos</b><span>de experiência em recursos humanos, da área técnica à direcção</span></li>
+<li><b>5 sectores</b><span>Serviços, saúde, seguros, retalho e construção</span></li>
 <li><b>Empresas e particulares</b><span>Para organizações e para quem quer crescer profissionalmente</span></li></ul></div></section>'''
 PASSOS = '''<ol class="passos trab">
 <li><b>Diagnóstico</b><span>Ouvimos, analisamos e identificamos as prioridades.</span></li>
@@ -210,9 +210,10 @@ def home():
 <div class="grupo-t"><h3>Para particulares</h3></div>{lista_num(PART, "servicos.html")}</div></section>
 <section><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
 <section class="hist dark"><div class="wrap"><div class="foto retrato">{PH_RETRATO}</div><div>
-<h2 class="h1">A Valor.G nasce dos 14 anos de experiência da fundadora em recursos humanos.</h2>
-<p class="lead sub" style="margin-top:20px">Gizela Carvalho começou como técnica e chegou à direcção de RH. Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais.</p>
-<ul class="sectores" aria-label="Sectores"><li>Serviços</li><li>Saúde</li><li>Seguros</li><li>Retalho</li></ul>
+<h2 class="h1">A Valor.G existe para provar que valorizar as pessoas traz resultados.</h2>
+<p class="lead sub" style="margin-top:20px">Levamos às empresas e aos profissionais 14 anos de experiência em recursos humanos, com soluções práticas, próximas e orientadas para o negócio.</p>
+<p class="sect-t">Experiência em:</p>
+<ul class="sectores" aria-label="Experiência em"><li>Serviços</li><li>Saúde</li><li>Seguros</li><li>Retalho</li><li>Construção</li></ul>
 <blockquote class="cit" style="margin:32px 0 0">“Quando as pessoas crescem, o negócio cresce com elas.”<footer>Gizela Carvalho, fundadora</footer></blockquote>
 <p style="margin-top:28px"><a class="link" href="sobre.html">Conhecer a Valor.G</a></p></div></div></section>
 <section><div class="wrap"><h2 class="h1">O que nos guia</h2>{VALORES}</div></section>{CTA}'''
@@ -222,12 +223,27 @@ def _cartao(k, t, d, n):
     return (f'<article class="sv2" id="{k}"><span class="area">{t}</span><h4>{tit}</h4><p>{d}</p>'
             f'<p class="res">{ic("check-circle")}<span><b>Resultado:</b> {res}</span></p>'
             f'<a class="lk2" href="contacto.html?area={k}" aria-label="Pedir informação sobre {t}">Pedir informação</a></article>')
+# Pedido da Gizela (21/12/2026): o recrutamento aparece por baixo do desenvolvimento de pessoas.
+FILHO = {'recrutamento': 'desenvolvimento'}
+def _ordem_pilar(pil):
+    xs = [x for x in SERV if DET[x[0]][0] == pil]
+    out = []
+    for x in xs:
+        if x[0] in FILHO: continue
+        out.append(x)
+        out += [y for y in xs if FILHO.get(y[0]) == x[0]]
+    return out
+
 def servicos():
-    idx = ('<span class="gt">Para empresas</span>' + ''.join(f'<a href="#{k}"{" class=on" if i == 0 else ""}>{t}</a>' for i, (k, t, d) in enumerate(SERV))
-           + '<span class="gt">Para particulares</span>' + ''.join(f'<a href="#{k}">{t}</a>' for k, t, d in PART))
+    idx = '<span class="gt">Para empresas</span>'
+    for n, pil in enumerate(PILARES):
+        idx += f'<span class="pl"><span class="n">{n+1:02d}</span>{pil}</span>' + ''.join(
+            f'<a class="sub-sv{" filho" if k in FILHO else ""}{" on" if (n == 0 and i == 0) else ""}" href="#{k}">{t}</a>'
+            for i, (k, t, d) in enumerate(_ordem_pilar(pil)))
+    idx += '<span class="gt">Para particulares</span>' + ''.join(f'<a href="#{k}">{t}</a>' for k, t, d in PART)
     emp = ''
     for n, pil in enumerate(PILARES):
-        cards = ''.join(_cartao(k, t, d, 0) for k, t, d in SERV if DET[k][0] == pil)
+        cards = ''.join(_cartao(k, t, d, 0) for k, t, d in _ordem_pilar(pil))
         emp += f'<div class="pilar"><h3><span class="n">{n+1:02d}</span>{pil}</h3><div class="cartoes">{cards}</div></div>'
     part = '<div class="cartoes">' + ''.join(_cartao(k, t, d, 0) for k, t, d in PART) + '</div>'
     return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Serviços</p><h1 class="h-display">Gestão de pessoas com estratégia</h1>
@@ -246,12 +262,12 @@ def sobre():
 {NUMEROS}
 <section class="hist dark"><div class="wrap"><div class="foto retrato">{PH_RETRATO}</div><div>
 <h2 class="h1">A nossa história</h2>
-<p class="lead sub" style="margin-top:20px">A Valor.G nasce dos 14 anos de experiência da fundadora, Gizela Carvalho, em recursos humanos, nos sectores dos serviços, saúde, seguros e retalho. Começou como técnica e chegou à direcção de RH.</p>
+<p class="lead sub" style="margin-top:20px">A Valor.G nasce dos 14 anos de experiência da fundadora, Gizela Carvalho, em recursos humanos, nos sectores dos serviços, saúde, seguros, retalho e construção. Começou como técnica e chegou à direcção de RH.</p>
 <p class="sub" style="margin-top:16px">Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais, e para mostrar que valorizar as pessoas traz resultados. A empresa está agora a dar os primeiros passos.</p>
 <blockquote class="cit" style="margin:28px 0 0;font-size:24px">Gizela Carvalho<footer>Fundadora e consultora de recursos humanos</footer></blockquote></div></div></section>
-<section><div class="wrap" style="display:grid;grid-template-columns:5fr 7fr;gap:80px" id="nome"><h2 class="h1">O nome</h2><div>
-<p class="lead">O valor das pessoas e o valor que elas trazem às empresas.</p>
-<p class="sub" style="margin-top:16px">O “G” é a marca pessoal da fundadora, Gizela, e lembra também gestão e gente.</p></div></div></section>
+<section><div class="wrap" style="display:grid;grid-template-columns:5fr 7fr;gap:80px" id="nome"><h2 class="h1">O significado do nome</h2><div>
+<p class="lead">Valorizamos as pessoas para que elas gerem valor para o negócio.</p>
+<p class="sub" style="margin-top:16px">O “G” representa o compromisso pessoal da fundadora, com cada projecto, e também a gestão e a gente que estão no centro de tudo o que fazemos.</p></div></div></section>
 <section class="sand"><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
 <section><div class="wrap"><h2 class="h1">O que nos guia</h2>{VALORES}</div></section>{CTA}'''
 
@@ -302,7 +318,7 @@ def contacto():
             f'<dt>Telefone e WhatsApp</dt><dd><a href="tel:{TEL_H}">{TEL}</a> · <a href="https://wa.me/{TEL_H[1:]}">WhatsApp</a></dd>'
             f'<dt>Morada</dt><dd>{MORADA}</dd><dt>Horário</dt><dd><span class="ph">horário a definir</span></dd></dl></aside>')
     return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Fale connosco</p><h1 class="h-display">Fale connosco</h1>
-<p class="lead sub">Diga-nos se escreve em nome de uma empresa ou a título pessoal. A primeira conversa é sem compromisso e respondemos por email ou telefone em até 2 dias úteis.</p></div></div>
+<p class="lead sub">Conte-nos o seu desafio, em nome de uma empresa ou a título pessoal. A primeira conversa é <strong>sem compromisso</strong>.</p></div></div>
 <div class="wrap" style="padding-bottom:112px"><div class="flay"><div>{form}{ok}</div>{cont}</div></div>'''
 
 def ic_check():
@@ -343,7 +359,7 @@ def privacidade():
 
 PAGES = [('index', 'Consultoria de RH em Luanda para empresas e particulares | Valor.G', 'Consultora de recursos humanos em Luanda: recrutamento e selecção, estratégia de RH e processamento salarial para empresas; orientação de carreira, CV e entrevistas para particulares.', home, None, None),
          ('servicos', 'Serviços de RH, recrutamento e orientação de carreira | Valor.G', 'Serviços de recursos humanos em Angola: estratégia de RH, recrutamento e selecção, formação, compensação, processamento salarial, orientação de carreira, revisão de currículo e preparação para entrevistas.', servicos, 'servicos', [('Serviços', SITE + '/servicos/')]),
-         ('sobre', 'Sobre nós: a fundadora Gizela Carvalho | Valor.G', 'A Valor.G Consultoria nasce dos 14 anos de experiência em recursos humanos da fundadora, Gizela Carvalho, nos sectores dos serviços, saúde, seguros e retalho.', sobre, 'sobre', [('Sobre nós', SITE + '/sobre/')]),
+         ('sobre', 'Sobre nós: quem somos e a nossa história | Valor.G', 'A Valor.G Consultoria leva às empresas e aos profissionais 14 anos de experiência em recursos humanos, nos sectores dos serviços, saúde, seguros, retalho e construção.', sobre, 'sobre', [('Sobre nós', SITE + '/sobre/')]),
          ('candidatos', 'Enviar CV e vagas de emprego em Luanda | Valor.G', 'Procura emprego em Angola? Envie o seu CV à Valor.G Consultoria e veja as vagas publicadas. Contactamos quando houver uma oportunidade para o seu perfil.', candidatos, 'candidatos', [('Candidatos', SITE + '/candidatos/')]),
          ('contacto', 'Fale connosco: consultoria de RH em Talatona | Valor.G', 'Fale com a Valor.G Consultoria em Talatona, Luanda: +244 966 424 185 ou geral@valorg.ao. A primeira conversa é sem compromisso; respondemos em até 2 dias úteis.', contacto, 'contacto', [('Fale connosco', SITE + '/contacto/')]),
          ('privacidade', 'Política de privacidade | Valor.G Consultoria', 'Como a Valor.G Consultoria trata os dados pessoais de quem pede informação e de quem envia candidaturas.', privacidade, None, [('Política de privacidade', SITE + '/privacidade/')])]
