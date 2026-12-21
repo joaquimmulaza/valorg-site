@@ -533,7 +533,7 @@ h1,h2,h3,h4{font-weight:500;line-height:1.12;letter-spacing:-.01em}
 }
 .porta:focus-visible{outline:3px solid var(--ouro);outline-offset:4px}
 /* serviços em resumo */
-.resumo .cab{gap:32px}
+.rs-s .cab{gap:32px}
 .lk-seta{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .rs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
 .rs-col{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-3);padding:32px 28px 20px;display:flex;flex-direction:column}
@@ -546,8 +546,8 @@ h1,h2,h3,h4{font-weight:500;line-height:1.12;letter-spacing:-.01em}
 .rs-col a .ic-seta{width:16px;height:16px;color:var(--agua-escuro)}
 @media (hover:hover){.rs-col a:hover{color:var(--agua-escuro);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:4px}}
 /* contacto final */
-.cta-f{padding:104px 0}
-.cta-f .wrap{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:center}
+.cta-f{padding:112px 0}
+.cta-box{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:center;border-radius:var(--r-3);padding:64px}
 .cta-t .lead{margin-top:16px}
 .cta-t .acts{margin-top:32px}
 .cta-ct{list-style:none;margin:0;padding:0}
@@ -564,11 +564,11 @@ h1,h2,h3,h4{font-weight:500;line-height:1.12;letter-spacing:-.01em}
   .porta{padding:30px 24px 28px}
   .porta h3{font-size:24px}
   .porta-ic{width:48px;height:48px;margin-bottom:22px}
-  .resumo .cab{display:block}
-  .resumo .cab .lk-seta{margin-top:20px}
+  .rs-s .cab{display:block}
+  .rs-s .cab .lk-seta{margin-top:20px}
   .rs-grid{margin-top:32px;gap:14px}
-  .cta-f{padding:72px 0}
-  .cta-f .wrap{grid-template-columns:1fr;gap:36px}
+  .cta-f{padding:64px 0}
+  .cta-box{grid-template-columns:1fr;gap:28px;padding:36px 24px}
   .cta-t .btn{display:block}
 }
 @media (max-width:640px){.rs-grid{grid-template-columns:1fr}}
