@@ -480,3 +480,8 @@ h1,h2,h3,h4{font-weight:500;line-height:1.12;letter-spacing:-.01em}
 .copa .folhas{z-index:2}
 .copa .foto{position:relative;overflow:hidden;padding:0}
 .copa .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+
+/* v2.8: retrato oficial da fundadora, sem retoque, no fundo branco original, dentro do cartão arredondado */
+.foto.retrato{position:relative;overflow:hidden;padding:0;background:var(--branco)}
+.foto.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+@media (max-width:960px){.hist .foto.retrato{height:auto;aspect-ratio:4/5;max-height:560px}.foto.retrato img{object-position:50% 12%}}

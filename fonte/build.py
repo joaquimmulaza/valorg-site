@@ -66,7 +66,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.7 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.8 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -115,8 +115,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=2.7">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=2.7" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=2.8">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=2.8" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -131,7 +131,10 @@ def li_leaf(t, s=''):
 PH_FOTO = ('<img src="/assets/img/equipa.webp" srcset="/assets/img/equipa-460.webp 460w, /assets/img/equipa.webp 920w" '
            'sizes="(max-width: 960px) 92vw, 480px" width="920" height="860" fetchpriority="high" decoding="async" '
            'alt="Quatro profissionais a analisar documentos juntos numa mesa de reuniões">')
-PH_RETRATO = '<span class="ph" style="color:inherit;border-color:currentColor">Retrato profissional da Gizela (a fornecer)</span>'
+# Retrato oficial da fundadora (enviado pelo cliente a 21/12/2026). Original em referencias/retrato-gizela/.
+PH_RETRATO = ('<img src="/assets/img/gizela-carvalho.webp" srcset="/assets/img/gizela-carvalho-480.webp 480w, /assets/img/gizela-carvalho.webp 860w" '
+              'sizes="(max-width: 960px) 92vw, 430px" width="860" height="1065" loading="lazy" decoding="async" '
+              'alt="Gizela Carvalho, fundadora da Valor.G">')
 VALORES = '''<div class="vals"><div><h3>Credibilidade</h3><p>Dizemos o que fazemos e fazemos o que dizemos.</p></div>
 <div><h3>Confiança</h3><p>Tratamos cada empresa e cada candidato com discrição e respeito.</p></div>
 <div><h3>Amor pelo capital humano</h3><p>As pessoas são o maior valor de qualquer organização.</p></div></div>'''
@@ -206,7 +209,7 @@ def home():
 <div class="grupo-t"><h3>Para empresas</h3></div>{lista_num(SERV, "servicos.html")}
 <div class="grupo-t"><h3>Para particulares</h3></div>{lista_num(PART, "servicos.html")}</div></section>
 <section><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{PASSOS}</div></section>
-<section class="hist dark"><div class="wrap"><div class="foto" style="background:#245F5C">{PH_RETRATO}</div><div>
+<section class="hist dark"><div class="wrap"><div class="foto retrato">{PH_RETRATO}</div><div>
 <h2 class="h1">A Valor.G nasce dos 14 anos de experiência da fundadora em recursos humanos.</h2>
 <p class="lead sub" style="margin-top:20px">Gizela Carvalho começou como técnica e chegou à direcção de RH. Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais.</p>
 <ul class="sectores" aria-label="Sectores"><li>Serviços</li><li>Saúde</li><li>Seguros</li><li>Retalho</li></ul>
@@ -241,7 +244,7 @@ def sobre():
     return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Sobre nós</p><h1 class="h-display">Sobre nós</h1>
 <p class="lead sub">A Valor.G é uma consultora de recursos humanos em Luanda que ajuda empresas a crescer através das pessoas e apoia profissionais na carreira.</p></div></div>
 {NUMEROS}
-<section class="hist dark"><div class="wrap"><div class="foto" style="background:#245F5C">{PH_RETRATO}</div><div>
+<section class="hist dark"><div class="wrap"><div class="foto retrato">{PH_RETRATO}</div><div>
 <h2 class="h1">A nossa história</h2>
 <p class="lead sub" style="margin-top:20px">A Valor.G nasce dos 14 anos de experiência da fundadora, Gizela Carvalho, em recursos humanos, nos sectores dos serviços, saúde, seguros e retalho. Começou como técnica e chegou à direcção de RH.</p>
 <p class="sub" style="margin-top:16px">Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais, e para mostrar que valorizar as pessoas traz resultados. A empresa está agora a dar os primeiros passos.</p>
