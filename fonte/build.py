@@ -66,7 +66,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.11 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.12 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -115,8 +115,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=2.11">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=2.11" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=2.12">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=2.12" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -288,10 +288,10 @@ def sobre():
 <p class="lead sub">A Valor.G é uma consultora de recursos humanos em Luanda que ajuda empresas a crescer através das pessoas e apoia profissionais na carreira.</p></div></div>
 {NUMEROS}
 {APRESENTACAO}
-<section><div class="wrap duas-c"><h2 class="h1">A nossa história</h2><div>
-<p class="lead sub">A Valor.G nasce dos 14 anos de experiência da fundadora, Gizela Carvalho, em recursos humanos, nos sectores dos serviços, saúde, seguros, retalho e construção. Começou como técnica e chegou à direcção de RH.</p>
-<p class="sub" style="margin-top:16px">Criou a Valor.G para pôr essa experiência ao serviço de mais empresas e de mais profissionais, e para mostrar que valorizar as pessoas traz resultados. A empresa está agora a dar os primeiros passos.</p>
-<blockquote class="cit" style="margin:28px 0 0;font-size:24px">Gizela Carvalho<footer>Fundadora e consultora de recursos humanos</footer></blockquote></div></div></section>
+<section><div class="wrap duas-c"><h2 class="h1">A nossa história</h2><div class="historia">
+<p>Acreditamos que, quando as pessoas crescem, as empresas crescem com elas.</p>
+<p>Foi com esse propósito que criámos a Valor.G: para que mais organizações possam gerir as suas equipas com visão estratégica e para que mais profissionais encontrem apoio na construção da sua carreira.</p>
+<p>Fazemo-lo com 14 anos de experiência em recursos humanos nos sectores dos serviços, saúde, seguros, retalho e construção.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap duas-c" id="nome"><h2 class="h1">O significado do nome</h2><div>
 <p class="lead">Valorizamos as pessoas para que elas gerem valor para o negócio.</p>
 <p class="sub" style="margin-top:16px">O “G” representa o compromisso pessoal da fundadora, com cada projecto, e também a gestão e a gente que estão no centro de tudo o que fazemos.</p></div></div></section>
