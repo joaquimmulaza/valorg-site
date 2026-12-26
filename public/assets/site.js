@@ -11,6 +11,9 @@
     abrir.addEventListener('click', abre);
     fechar.addEventListener('click', fecha);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !folha.hidden) fecha(); });
+    // fecha se o ecrã passar a largura de computador com o menu aberto
+    var mq = window.matchMedia ? window.matchMedia('(min-width:961px)') : null;
+    if (mq && mq.addEventListener) mq.addEventListener('change', function (m) { if (m.matches && !folha.hidden) fecha(); });
   }
 
   // Índice de serviços: marca o serviço escolhido ou o que está à vista.

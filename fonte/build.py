@@ -66,7 +66,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.12 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 2.13 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -75,9 +75,9 @@ def header(cur=None):
     return (f'<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>{previa()}'
             f'<header class="top"><div class="wrap"><a class="logo" href="index.html">{LOGO}</a><nav class="nav" aria-label="Principal">{nav}'
             f'<a class="btn btn-p btn-sm" href="contacto.html">Marcar uma conversa</a></nav>'
-            f'<button class="menu-btn" type="button" aria-expanded="false" aria-controls="folha">{ic("list")}Menu</button></div></header>'
+            f'<button class="menu-btn" type="button" aria-expanded="false" aria-controls="folha" aria-label="Abrir menu">{ic("list")}</button></div></header>'
             f'<div class="folha" id="folha" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="wrap"><div class="t"><a class="logo" href="index.html">{LOGO}</a>'
-            f'<button class="menu-btn fechar" type="button">{ic("x")}Fechar</button></div><nav aria-label="Principal">{fnav}</nav>'
+            f'<button class="menu-btn fechar" type="button" aria-label="Fechar menu">{ic("x")}</button></div><nav aria-label="Principal">{fnav}</nav>'
             f'<a class="btn btn-p" href="contacto.html">Marcar uma conversa</a><p class="ct">{TEL}<br>{EMAIL}</p></div></div>')
 
 FOOT = (f'<footer class="pe dark"><div class="wrap"><div class="grid"><div><a class="logo" href="index.html">{LOGO_NEG}</a>'
@@ -115,8 +115,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=2.12">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=2.12" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=2.13">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=2.13" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas

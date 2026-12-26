@@ -583,3 +583,10 @@ section:not(.dark) .cit footer{color:var(--tinta-2)}
 .historia p{font:400 19px/1.65 var(--f-texto);color:var(--tinta);max-width:38em}
 .historia p+p{margin-top:16px}
 @media (max-width:960px){.historia p{font-size:18px}}
+/* v2.13: menu do telemóvel. A regra antiga .folha{display:none} escondia o menu mesmo aberto: agora abre.
+   Botões só com o ícone Phosphor (o nome está no aria-label), quadrados de 44 px. */
+.folha:not([hidden]){display:block}
+@media (max-width:960px){
+  .menu-btn{justify-content:center;width:44px!important;height:44px;padding:0;gap:0}
+  .menu-btn svg{width:22px;height:22px}
+}
