@@ -141,9 +141,17 @@
     });
   });
 })();
-/* Árvore do herói: a brisa pára quando o herói sai do ecrã (poupa bateria). */
+/* Árvores: a do Início cresce quando entra no ecrã; a brisa pára quando a árvore sai do ecrã (poupa bateria). */
 (function () {
-  var a = document.querySelector('.vg-arvore') || document.querySelector('.hero .copa');
-  if (!a || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) { a.classList.toggle('parado', !es[0].isIntersecting); }).observe(a);
+  document.documentElement.classList.add('js');
+  var as = document.querySelectorAll('.vg-arvore, .hero .copa');
+  if (!as.length) return;
+  if (!('IntersectionObserver' in window)) { as.forEach(function (a) { a.classList.add('vivo'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      e.target.classList.toggle('parado', !e.isIntersecting);
+      if (e.isIntersecting) e.target.classList.add('vivo');
+    });
+  }, { threshold: 0.25 });
+  as.forEach(function (a) { io.observe(a); });
 })();
