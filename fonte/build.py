@@ -1,3 +1,4 @@
+# v3.4 (31/12/2026): Sobre nós e Serviços com a estrutura da simulação da Gizela e o Word de 31/12.
 # v3.3.1 (31/12/2026): haste de A nossa história dentro da coluna do título.
 # v3.3 (31/12/2026): Modelos de colaboração com haste e folhas; visto desenhado.
 # v3.2 (31/12/2026): haste em A nossa história (opção 1) e vento novo nas folhas.
@@ -71,7 +72,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 3.3 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 3.4 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -120,8 +121,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=3.3.1">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=3.3.1" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=3.4">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=3.4" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -249,7 +250,7 @@ TILES = [('target', 'estrategia', 'Plano, políticas e indicadores alinhados com
          ('folder-user', 'administracao', 'Processos, contratos e conformidade legal.', 't-a')]
 def mosaico():
     nome = {k: t for k, t, d in SERV}
-    tl = ''.join(f'<a class="ti {c}" href="#{k}">{ic(i)}<h3>{nome[k]}</h3><p>{f}</p></a>' for i, k, f, c in TILES)
+    tl = ''.join(f'<a class="ti {c}" id="{k}" href="contacto.html?area={k}">{ic(i)}<h3>{nome[k]}</h3><p>{f}</p></a>' for i, k, f, c in TILES)
     tl += f'<a class="ti t-g" href="contacto.html?quem=empresa"><h3>Solicitar proposta</h3><p>Solução ajustada à sua organização.</p>{ic("arrow-right", "ic-seta")}</a>'
     return f'<section class="tl" aria-label="Serviços para empresas"><div class="tl-g">{tl}</div></section>'
 
@@ -352,46 +353,34 @@ def _ordem_pilar(pil):
         out += [y for y in xs if FILHO.get(y[0]) == x[0]]
     return out
 
+PROF = [('chart-line-up', 'carreira', 'Orientação de carreira', 'Plano com direcção e prioridades.'),
+        ('file-text', 'curriculo', 'Revisão de currículo', 'Destaque para os resultados.'),
+        ('chat-text', 'entrevistas', 'Preparação para entrevistas', 'Simulação e treino individual.')]
 def servicos():
-    idx = '<span class="gt">Para empresas</span>'
-    for n, pil in enumerate(PILARES):
-        idx += f'<span class="pl"><span class="n">{n+1:02d}</span>{pil}</span>' + ''.join(
-            f'<a class="sub-sv{" filho" if k in FILHO else ""}{" on" if (n == 0 and i == 0) else ""}" href="#{k}">{t}</a>'
-            for i, (k, t, d) in enumerate(_ordem_pilar(pil)))
-    idx += '<span class="gt">Para particulares</span>' + ''.join(f'<a href="#{k}">{t}</a>' for k, t, d in PART)
-    emp = ''
-    for n, pil in enumerate(PILARES):
-        cards = ''.join(_cartao(k, t, d, 0) for k, t, d in _ordem_pilar(pil))
-        emp += f'<div class="pilar"><h3><span class="n">{n+1:02d}</span>{pil}</h3><div class="cartoes">{cards}</div></div>'
-    part = '<div class="cartoes">' + ''.join(_cartao(k, t, d, 0) for k, t, d in PART) + '</div>'
+    # v3.4 (31/12/2026): estrutura da simulação da Gizela com as alterações do Word (3.1 título, 3.2 modelos).
+    # Saem "Para quem trabalhamos", a descrição detalhada e "Como trabalhamos", que repetiam a informação (WhatsApp, 31/12).
+    pr = ''.join(f'<li id="{k}"><a href="contacto.html?area={k}">{ic(i)}<h3>{t}</h3><p>{d}</p><span class="cr-lk">Pedir informação{ic("arrow-right", "ic-seta")}</span></a></li>' for i, k, t, d in PROF)
     return f'''<div class="intro"><div class="wrap"><p class="migalha"><a href="index.html">Início</a> / Serviços</p><h1 class="h-display">Serviços para Empresas</h1>
 <p class="lead sub">Soluções isoladas ou integradas, para organizações de qualquer dimensão.</p></div></div>
 {mosaico()}
 {modelos()}
-{PARA_QUEM}
-<div class="wrap" style="padding-bottom:96px"><div class="svlay"><nav class="indice" aria-label="Serviços">{idx}</nav>
-<div><div class="grupo-sv" id="empresas"><span class="olho">Para empresas</span><h2>Soluções que ligam as pessoas aos resultados do negócio</h2>
-<p class="sub intro-g">Cada serviço parte de um diagnóstico da sua organização e termina com resultados que se medem.</p>{emp}</div>
-<div class="grupo-sv" id="particulares"><span class="olho">Para particulares</span><h2>O seu próximo passo profissional, com quem conhece o mercado</h2>
-<p class="sub intro-g">Acompanhamento individual, com o olhar de quem recruta e dirigiu equipas de RH.</p>{part}</div></div></div></div>
-<section class="sand"><div class="wrap"><span class="olho">Como trabalhamos</span><h2 class="h1">Proximidade, rigor e resultados que se medem</h2>{passos_ic()}</div></section>
-<section class="cta"><div class="wrap"><div><h2 class="h1">Não sabe por onde começar?</h2><p class="lead sub sem">Descreva a situação da sua organização e indicamos o caminho mais adequado. A primeira conversa é sem compromisso.</p></div><a class="btn btn-p" href="contacto.html">Fale connosco</a></div></section>'''
+<section class="cr-s dark" id="particulares"><div class="wrap"><h2 class="h1">Serviços para profissionais</h2><ul class="cr">{pr}</ul></div></section>
+<section class="cta sand"><div class="wrap"><div><h2 class="h1">Solicite uma proposta à medida da sua organização</h2></div><a class="btn btn-p" href="contacto.html?quem=empresa">Agendar reunião</a></div></section>'''
 
 def sobre():
-    # v3.0: topo com foto, apresentação (sectores com ícones), história, citação com foto, nome, valores em cor.
-    # A metodologia fica só em Serviços; os números ficam só no Início.
-    return f'''{topo_foto('<a href="index.html">Início</a> / Sobre nós', 'Sobre nós', 'A Valor.G é uma consultora de recursos humanos em Luanda que ajuda empresas a crescer através das pessoas e apoia profissionais na carreira.', F_EQUIPA)}
-{APRESENTACAO}
+    # v3.4 (31/12/2026): estrutura da simulação da Gizela (29/12) com as alterações do Word de 31/12:
+    # topo, A nossa história (2.2), sectores, frase com imagem e nome (2.1, sem fotografia dela), valores, metodologia, convite.
+    return f'''{topo_foto('<a href="index.html">Início</a> / Sobre nós', 'Valorizamos pessoas para gerar valor nas organizações', 'Consultora de recursos humanos sediada em Luanda, ao serviço de organizações e profissionais.', F_EQUIPA)}
 <section><div class="wrap duas-c hist-h"><div class="hist-l"><h2 class="h1">A nossa história</h2><svg class="haste" aria-hidden="true" focusable="false"><path class="fio"/><g class="folhas"></g></svg></div><div class="historia">
 <p>Acreditamos que, quando as pessoas crescem, as empresas crescem com elas.</p>
 <p>Foi com esse propósito que criámos a Valor.G: para que mais organizações possam gerir as suas equipas com visão estratégica e para que mais profissionais encontrem apoio na construção da sua carreira.</p>
 <p>Contamos com os 14 anos de experiência dos nossos profissionais em recursos humanos, nos sectores dos serviços, saúde, seguros, retalho e construção. Conhecemos os desafios de quem lidera e as ambições de quem quer crescer, e é dessa proximidade que nascem soluções à medida de cada cliente.</p>
 <p>A nossa história está a começar. Queremos escrevê-la consigo.</p></div></div></section>
+<section class="sand se-s"><div class="wrap"><h2 class="h1">Experiência em diferentes sectores</h2>{sectores()}</div></section>
 {CITACAO}
-<section><div class="wrap duas-c" id="nome"><h2 class="h1">O significado do nome</h2><div>
-<p class="lead">Valorizamos as pessoas para que elas gerem valor para o negócio.</p>
-<p class="sub" style="margin-top:16px">O “G” representa o compromisso pessoal da fundadora, com cada projecto, e também a gestão e a gente que estão no centro de tudo o que fazemos.</p></div></div></section>
-<section class="vl-s"><div class="wrap"><h2 class="h1">O que nos guia</h2>{VALORES_COR}</div></section>{CTA}'''
+<section class="vl-s"><div class="wrap"><h2 class="vh">Os nossos valores</h2>{VALORES_COR}</div></section>
+<section class="met-s"><div class="wrap"><h2 class="h1">Metodologia</h2>{passos_ic([('magnifying-glass', 'Diagnóstico', 'Necessidades e prioridades.'), ('clipboard-text', 'Proposta técnica', 'Objectivos, prazos e indicadores.'), ('chart-line-up', 'Implementação', 'Execução e avaliação do impacto.')])}</div></section>
+<section class="cta sand"><div class="wrap"><div><h2 class="h1">Conheça a Valor.G numa primeira reunião</h2></div><a class="btn btn-p" href="contacto.html">Agendar reunião</a></div></section>'''
 
 def erro(id_):
     return f'<p class="msg-erro" id="{id_}-erro" hidden>{ic("warning-circle")}<span></span></p>'
