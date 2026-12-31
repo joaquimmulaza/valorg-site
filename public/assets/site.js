@@ -155,3 +155,126 @@
   }, { threshold: 0.25 });
   as.forEach(function (a) { io.observe(a); });
 })();
+/* v3.2: vento nas folhas (Início) e haste que cresce com a leitura (Sobre nós, A nossa história).
+   Vento: cada folha roda a partir do pé com balanço lento, tremor leve e rajadas irregulares que passam da esquerda
+   para a direita (camadas de ruído, como no GPU Gems 3, cap. 6). Máximo de uns 5 graus. O tronco não mexe.
+   Movimento reduzido: tudo completo e parado. Sem JavaScript fica a brisa simples em CSS. */
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var NS = 'http://www.w3.org/2000/svg';
+  var R = []; (function () { var s = 7; for (var i = 0; i < 256; i++) { s = (s * 16807) % 2147483647; R.push(s / 2147483647); } })();
+  function ruido(x) { var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return R[i & 255] + (R[(i + 1) & 255] - R[i & 255]) * u; }
+  function suave(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function rajada(t) { return suave(.42, .88, ruido(t * .17 + 11)); }
+  var folhas = [], t0 = performance.now(), aCorrer = false;
+  function agora() { return (performance.now() - t0) / 1000; }
+  function angulo(o, t) {
+    var tt = t - o.x * .0035, g = rajada(tt), b = .35 + .65 * g;
+    var a = o.amp * b * (2 * ruido(tt * .32 + o.fase) - 1)
+          + o.amp * .85 * g * (.7 + .3 * ruido(tt * .6 + o.fase))
+          + o.amp * .28 * (.3 + b) * Math.sin(tt * 6.283 * o.freq + o.fase) * (.55 + .45 * ruido(tt * 1.4 + o.fase));
+    var lim = Math.min(5, o.amp * 1.9);
+    return { a: lim * Math.tanh(a / lim), vira: 1 - .07 * g * Math.abs(2 * ruido(tt * .9 + o.fase * 2) - 1) };
+  }
+  function aplicar(o, r, esc) {
+    if (o.attr) o.el.setAttribute('transform', 'rotate(' + r.a.toFixed(2) + ') scale(' + (esc * r.vira).toFixed(3) + ' ' + esc.toFixed(3) + ')');
+    else o.el.style.transform = 'rotate(' + r.a.toFixed(2) + 'deg) scaleX(' + r.vira.toFixed(3) + ')';
+  }
+  function passo() {
+    if (mq.matches) { folhas.forEach(function (o) { aplicar(o, { a: 0, vira: 1 }, 1); }); aCorrer = false; return; }
+    var t = agora(), vivas = 0;
+    folhas.forEach(function (o) {
+      if (!o.visivel || !o.ligado) return; vivas++;
+      var esc = o.cres == null ? 1 : o.cres, dt = t - o.inicio;
+      if (dt < 0) { aplicar(o, { a: 0, vira: 1 }, esc); return; }
+      var e = suave(0, 2.2, dt), r = angulo(o, t);
+      r.a *= e; r.vira = 1 - (1 - r.vira) * e; aplicar(o, r, esc);
+    });
+    if (vivas) requestAnimationFrame(passo); else aCorrer = false;
+  }
+  function arrancar() { if (!aCorrer && !mq.matches) { aCorrer = true; requestAnimationFrame(passo); } }
+  var vis = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { (e.target._folhas || []).forEach(function (o) { o.visivel = e.isIntersecting; }); });
+    arrancar();
+  }, { rootMargin: '80px' });
+
+  // Árvore e folhas do herói: o vento entra depois de crescerem
+  function comVento(el, sel, espera, amps, freqs) {
+    var lista = [];
+    el.classList.add('vento');
+    el.querySelectorAll(sel).forEach(function (p, i) {
+      var bb = p.getBBox ? p.getBBox() : { x: 0 };
+      lista.push({ el: p, amp: amps[i % amps.length], freq: freqs[i % freqs.length], x: bb.x, fase: i * 17.3 + 5, ligado: false, visivel: false });
+    });
+    el._folhas = lista; folhas = folhas.concat(lista); vis.observe(el);
+    var cresce = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      var t = agora() + espera; lista.forEach(function (o) { o.inicio = t; o.ligado = true; });
+      cresce.disconnect(); arrancar();
+    }, { threshold: .25 });
+    cresce.observe(el);
+  }
+  document.querySelectorAll('.vg-arvore').forEach(function (a) { comVento(a, '.balanca', 1.8, [2.6, 2.4, 2.4, 1.7, 1.7], [1.9, 2.3, 2.1, 2.6, 2.8]); });
+  document.querySelectorAll('.hero .copa').forEach(function (c) { comVento(c, '.f', 1.4, [1.7, 2.4, 2.6, 2.4, 1.7], [2.6, 2.3, 1.9, 2.1, 2.8]); });
+
+  // Haste de A nossa história: desce com a leitura; uma folha oficial por parágrafo
+  var grade = document.querySelector('.hist-h');
+  if (!grade) return;
+  var haste = grade.querySelector('.haste'), fio = haste.querySelector('.fio'), gF = haste.querySelector('.folhas'),
+      titulo = grade.querySelector('h2'), hist = grade.querySelector('.historia'), pars = [].slice.call(hist.querySelectorAll('p'));
+  var FOLHA = [['M69.54 30.74 C79.39 29.30 83.87 18.54 81.73 11.23 C74.22 12.50 66.51 21.25 69.54 30.74Z', '#C49A4C', 69.54, 30.74, 3],
+               ['M76.18 38.11 C84.10 41.59 92.37 35.72 94.15 29.34 C88.03 26.82 78.32 29.72 76.18 38.11Z', '#6FB3AC', 76.18, 38.11, 2.2]];
+  var compr = 0, feito = 0, lista = [];
+  function montar() {
+    var gr = grade.getBoundingClientRect(), pilha = getComputedStyle(grade).gridTemplateColumns.split(' ').length < 2;
+    var h = hist.getBoundingClientRect(), x0, y0, ant, ys = [];
+    if (pilha) { x0 = h.left - gr.left + 12; y0 = h.top - gr.top + 4; ant = y0 - 26; }
+    else { x0 = 6; y0 = titulo.getBoundingClientRect().bottom - gr.top + 28; ant = y0 + 14; }
+    pars.forEach(function (p) { var y = Math.max(p.getBoundingClientRect().top - gr.top + 18, ant + 44); ys.push(y); ant = y; });
+    var d = 'M' + x0 + ' ' + y0, xa = x0, ya = y0, pts = [];
+    ys.forEach(function (y, i) { var x = x0 + (i % 2 ? (pilha ? 6 : 18) : 0), m = (y - ya) / 2; d += ' C' + xa + ' ' + (ya + m) + ' ' + x + ' ' + (y - m) + ' ' + x + ' ' + y; pts.push([x, y]); xa = x; ya = y; });
+    fio.setAttribute('d', d); compr = fio.getTotalLength(); fio.style.strokeDasharray = compr;
+    var tmp = document.createElementNS(NS, 'path'), segs = d.split(' C'), lim = []; haste.appendChild(tmp);
+    for (var i = 1; i < segs.length; i++) { tmp.setAttribute('d', segs.slice(0, i + 1).join(' C')); lim.push(tmp.getTotalLength()); }
+    haste.removeChild(tmp);
+    var antigas = lista; folhas = folhas.filter(function (o) { return antigas.indexOf(o) < 0; }); lista = []; gF.textContent = '';
+    pts.forEach(function (p, i) {
+      var f = FOLHA[i % 2], esc = pilha ? 1.35 : 1.9, velha = antigas[i];
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ') scale(' + esc + ')');
+      var no = document.createElementNS(NS, 'circle'); no.setAttribute('class', 'no'); no.setAttribute('r', (2.2 / esc).toFixed(2)); g.appendChild(no);
+      var mov = document.createElementNS(NS, 'g'), path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', f[0]); path.setAttribute('fill', f[1]); path.setAttribute('transform', 'translate(' + (-f[2]) + ' ' + (-f[3]) + ')');
+      mov.appendChild(path); g.appendChild(mov); gF.appendChild(g);
+      var o = { el: mov, attr: true, amp: f[4], freq: 2 + i * .27, x: p[0] + i * 40, fase: i * 23.1 + 3, cres: velha ? velha.cres : 0,
+                ligado: velha ? velha.ligado : false, inicio: velha ? velha.inicio : 0, visivel: true, no: no, limiar: lim[i] };
+      lista.push(o);
+    });
+    grade._folhas = lista; folhas = folhas.concat(lista); vis.observe(grade);
+    desenhar();
+  }
+  function crescer(o) {
+    if (o.ligado) return; o.ligado = true; o.inicio = agora() + .7;
+    var ti = performance.now();
+    (function anima() { var k = Math.min(1, (performance.now() - ti) / 700); o.cres = 1 - Math.pow(1 - k, 3);
+      if (!aCorrer) aplicar(o, { a: 0, vira: 1 }, o.cres); if (k < 1) requestAnimationFrame(anima); })();
+    arrancar();
+  }
+  function desenhar() {
+    if (mq.matches) feito = 1;
+    else { var r = grade.getBoundingClientRect(); feito = Math.max(feito, Math.min(1, Math.max(0, (window.innerHeight * .72 - r.top) / (r.height || 1) * 1.08))); }
+    var l = feito * compr; fio.style.strokeDashoffset = (compr - l).toFixed(1);
+    lista.forEach(function (o) {
+      var sim = l >= o.limiar - 2; o.no.style.opacity = sim ? 1 : 0;
+      if (sim && mq.matches) { o.cres = 1; o.ligado = true; aplicar(o, { a: 0, vira: 1 }, 1); }
+      else if (sim) crescer(o);
+      else if (!o.ligado) aplicar(o, { a: 0, vira: 1 }, 0);
+    });
+  }
+  var pend = false;
+  window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; desenhar(); }); } }, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { montar(); }).observe(grade);
+  else { montar(); window.addEventListener('resize', montar); }
+  if (mq.addEventListener) mq.addEventListener('change', function () { desenhar(); arrancar(); });
+})();

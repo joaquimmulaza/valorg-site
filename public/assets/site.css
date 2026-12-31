@@ -775,3 +775,14 @@ section:not(.dark) .cit footer{color:var(--tinta-2)}
   .t-proj::before{right:calc(33.333% - 20px)}
   .t-cont::after{top:14px}
 }
+
+/* ===== v3.2: haste de A nossa história e vento nas folhas (o movimento vem do site.js) ===== */
+.hist-h{position:relative}
+.haste{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.haste .fio{fill:none;stroke:#C49A4C;stroke-width:2;stroke-linecap:round}
+.haste .no{fill:#C49A4C}
+.vg-arvore.vento .balanca{animation:none}
+.copa.vento .f{animation:folha var(--t-revelar) var(--ease-out) backwards}
+.copa.vento .f1{animation-delay:60ms}.copa.vento .f2{animation-delay:120ms}.copa.vento .f3{animation-delay:180ms}.copa.vento .f4{animation-delay:240ms}
+@media (max-width:960px){.hist-h.duas-c{gap:12px}.hist-h .historia{padding-left:44px}}
+@media (prefers-reduced-motion:reduce){.copa.vento .f{animation:none}}

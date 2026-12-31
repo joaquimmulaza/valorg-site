@@ -1,3 +1,4 @@
+# v3.2 (31/12/2026): haste em A nossa história (opção 1) e vento novo nas folhas.
 # v3.1 (31/12/2026): alterações da Gizela (docx de 31/12 e WhatsApp).
 # v3.0 (29/12/2026): visual da proposta da Gizela (mais imagens, menos texto) sobre a nossa estrutura de 6 páginas.
 # Gera a v1 (pré-visualização) do site da Valor.G em ../www a partir do manual de UI/UX v1.1.
@@ -68,7 +69,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 3.1 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 3.2 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -117,8 +118,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=3.1">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=3.1" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=3.2">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=3.2" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -379,11 +380,11 @@ def sobre():
     # A metodologia fica só em Serviços; os números ficam só no Início.
     return f'''{topo_foto('<a href="index.html">Início</a> / Sobre nós', 'Sobre nós', 'A Valor.G é uma consultora de recursos humanos em Luanda que ajuda empresas a crescer através das pessoas e apoia profissionais na carreira.', F_EQUIPA)}
 {APRESENTACAO}
-<section><div class="wrap duas-c"><h2 class="h1">A nossa história</h2><div class="historia">
+<section><div class="wrap duas-c hist-h"><h2 class="h1">A nossa história</h2><div class="historia">
 <p>Acreditamos que, quando as pessoas crescem, as empresas crescem com elas.</p>
 <p>Foi com esse propósito que criámos a Valor.G: para que mais organizações possam gerir as suas equipas com visão estratégica e para que mais profissionais encontrem apoio na construção da sua carreira.</p>
 <p>Contamos com os 14 anos de experiência dos nossos profissionais em recursos humanos, nos sectores dos serviços, saúde, seguros, retalho e construção. Conhecemos os desafios de quem lidera e as ambições de quem quer crescer, e é dessa proximidade que nascem soluções à medida de cada cliente.</p>
-<p>A nossa história está a começar. Queremos escrevê-la consigo.</p></div></div></section>
+<p>A nossa história está a começar. Queremos escrevê-la consigo.</p></div><svg class="haste" aria-hidden="true" focusable="false"><path class="fio"/><g class="folhas"></g></svg></div></section>
 {CITACAO}
 <section><div class="wrap duas-c" id="nome"><h2 class="h1">O significado do nome</h2><div>
 <p class="lead">Valorizamos as pessoas para que elas gerem valor para o negócio.</p>
