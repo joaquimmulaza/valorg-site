@@ -1,3 +1,4 @@
+# v3.3 (31/12/2026): Modelos de colaboração com haste e folhas; visto desenhado.
 # v3.2 (31/12/2026): haste em A nossa história (opção 1) e vento novo nas folhas.
 # v3.1 (31/12/2026): alterações da Gizela (docx de 31/12 e WhatsApp).
 # v3.0 (29/12/2026): visual da proposta da Gizela (mais imagens, menos texto) sobre a nossa estrutura de 6 páginas.
@@ -69,7 +70,7 @@ TEL = '+244 966 424 185'; TEL_H = '+244966424185'; EMAIL = 'geral@valorg.ao'
 MORADA = 'Condomínio Belas Business Park, V, Torre Cuanza Sul, 6.º piso, Bairro Talatona, Luanda'
 
 def previa():
-    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 3.2 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
+    return ('<div class="previa" role="note"><div class="wrap"><span><b>Versão 3.3 de teste.</b> Os textos são propostas e os formulários não enviam nem guardam dados.</span>'
             '<a href="painel.html">Ver o painel de vagas e candidaturas</a></div></div>')
 
 def header(cur=None):
@@ -118,8 +119,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=3.2.1">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=3.2.1" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=3.3">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=3.3" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
@@ -255,10 +256,10 @@ def mosaico():
 def modelos():
     # Pedido da Gizela (31/12/2026, ponto 3.2): conteúdo igual à imagem dela.
     p1 = ('<ol class="tempo t-proj" aria-label="Como decorre um projecto">'
-          '<li><span class="bola">1</span>Ouvimos</li><li><span class="bola">2</span>Executamos</li>'
-          f'<li><span class="bola fim">{ic("check")}</span>Entregamos</li></ol>')
+          '<li><span class="bola">1</span><span class="rot">Ouvimos</span></li><li><span class="bola">2</span><span class="rot">Executamos</span></li>'
+          '<li><span class="bola fim"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><path class="visto" pathLength="1" d="M40 144 L96 200 L224 72"/></svg></span><span class="rot">Entregamos</span></li></ol>')
     p2 = ('<ol class="tempo t-cont" aria-label="Como decorre o acompanhamento">'
-          '<li><span class="bola"></span>Mês 1</li><li><span class="bola"></span>Mês 2</li><li><span class="bola"></span>Mês 3…</li></ol>')
+          '<li><span class="bola"></span><span class="rot">Mês 1</span></li><li><span class="bola"></span><span class="rot">Mês 2</span></li><li><span class="bola"></span><span class="rot">Mês 3…</span></li></ol>')
     def cart(t, f, linha, ideal, ex):
         return (f'<article class="mc"><h3>{t}</h3><p class="mc-f">{f}</p>{linha}<dl><dt>Ideal para si se</dt><dd>{ideal}</dd>'
                 f'<dt>Por exemplo</dt><dd>{ex}</dd></dl></article>')

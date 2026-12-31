@@ -279,3 +279,83 @@
   else { montar(); window.addEventListener('resize', montar); }
   if (mq.addEventListener) mq.addEventListener('change', function () { desenhar(); arrancar(); });
 })();
+/* v3.3: Modelos de colaboração. A haste cresce de passo em passo quando o cartão aparece; cada círculo e o seu nome
+   aparecem quando a haste chega; entre os passos nasce uma folha oficial; o visto desenha-se no fim e o texto do cartão
+   entra depois. As folhas ficam com o vento leve. As posições contam a partir do próprio SVG. */
+(function () {
+  'use strict';
+  var sec = document.querySelector('.mods');
+  if (!sec || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+  var NS = 'http://www.w3.org/2000/svg', mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var F = { ouro: ['M69.54 30.74 C79.39 29.30 83.87 18.54 81.73 11.23 C74.22 12.50 66.51 21.25 69.54 30.74Z', '#C49A4C', 69.54, 30.74],
+            agua: ['M76.18 38.11 C84.10 41.59 92.37 35.72 94.15 29.34 C88.03 26.82 78.32 29.72 76.18 38.11Z', '#6FB3AC', 76.18, 38.11] };
+  var R = []; (function () { var s = 7; for (var i = 0; i < 256; i++) { s = (s * 16807) % 2147483647; R.push(s / 2147483647); } })();
+  function ruido(x) { var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return R[i & 255] + (R[(i + 1) & 255] - R[i & 255]) * u; }
+  function suave(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function sai(k) { k = Math.min(1, Math.max(0, k)); return 1 - Math.pow(1 - k, 3); }
+  function vento(o, t) { var tt = t - o.x * .0035, g = suave(.42, .88, ruido(tt * .17 + 11)), b = .35 + .65 * g;
+    var a = o.amp * b * (2 * ruido(tt * .32 + o.fase) - 1) + o.amp * .85 * g * (.7 + .3 * ruido(tt * .6 + o.fase))
+          + o.amp * .28 * (.3 + b) * Math.sin(tt * 6.283 * o.freq + o.fase) * (.55 + .45 * ruido(tt * 1.4 + o.fase));
+    var lim = Math.min(5, o.amp * 1.9); return lim * Math.tanh(a / lim); }
+  function seg() { return performance.now() / 1000; }
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function pos(m, a, c) { m.setAttribute('transform', 'rotate(' + a.toFixed(2) + ') scale(' + c.toFixed(3) + ')'); }
+  sec.classList.add('anim');
+  var cartoes = [];
+  function montar(card, t0) {
+    if (card._ov) card._ov.parentNode.removeChild(card._ov);
+    var svg = el('svg', { 'class': 'ov', 'aria-hidden': 'true', focusable: 'false' }); card.appendChild(svg); card._ov = svg;
+    var o = svg.getBoundingClientRect(), tempo = card.querySelector('.tempo'), tr = tempo.getBoundingClientRect();
+    var cont = tempo.classList.contains('t-cont'), cor = cont ? '#6FB3AC' : '#C49A4C';
+    var bolas = [].slice.call(tempo.querySelectorAll('.bola'));
+    var c = bolas.map(function (b) { var r = b.getBoundingClientRect(); return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top, r.width / 2]; });
+    var y = c[0][1], fimX = cont ? tr.right - o.left - 10 : c[c.length - 1][0], pts = c.map(function (p) { return p[0]; });
+    if (cont) pts.push(fimX);
+    var d = 'M' + pts[0].toFixed(1) + ' ' + y.toFixed(1), cum = [0], i;
+    for (i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i], dx = b - a, w = i % 2 ? 8 : -8;
+      d += ' C' + (a + dx / 3).toFixed(1) + ' ' + (y - w).toFixed(1) + ' ' + (a + 2 * dx / 3).toFixed(1) + ' ' + (y + w).toFixed(1) + ' ' + b.toFixed(1) + ' ' + y.toFixed(1); }
+    var fio = el('path', { 'class': 'fio', d: d, stroke: cor }); svg.appendChild(fio);
+    var tmp = el('path', {}), partes = d.split(' C'); svg.appendChild(tmp);
+    for (i = 1; i < partes.length; i++) { tmp.setAttribute('d', partes.slice(0, i + 1).join(' C')); cum.push(tmp.getTotalLength()); }
+    svg.removeChild(tmp);
+    var L = cum[cum.length - 1]; fio.style.strokeDasharray = L + ' ' + L; fio.style.strokeDashoffset = L;
+    var seta = null;
+    if (cont) { seta = el('path', { 'class': 'seta', stroke: cor, d: 'M' + (fimX - 8) + ' ' + (y - 8) + ' L' + fimX + ' ' + y + ' L' + (fimX - 8) + ' ' + (y + 8) }); seta.style.opacity = 0; svg.appendChild(seta); }
+    var esc = c[0][2] < 22 ? .9 : 1.1, fs = [];
+    for (i = 1; i < pts.length; i++) {
+      var meio = (cum[i - 1] + cum[i]) / 2, p = fio.getPointAtLength(meio), f = i % 2 ? F.ouro : F.agua, cima = i % 2;
+      var g = el('g', { transform: 'translate(' + p.x.toFixed(1) + ' ' + (p.y + (cima ? -2 : 2)).toFixed(1) + ') scale(' + esc + ' ' + (cima ? esc : -esc) + ')' }), m = el('g', { transform: 'scale(0)' });
+      m.appendChild(el('path', { d: f[0], fill: f[1], transform: 'translate(' + (-f[2]) + ' ' + (-f[3]) + ')' })); g.appendChild(m); svg.appendChild(g);
+      fs.push({ m: m, em: meio / L, amp: f[1] === '#C49A4C' ? 3 : 2.4, freq: 2 + i * .3, fase: i * 19.7 + 4, x: p.x, nasceu: 0 });
+    }
+    var e = { card: card, fio: fio, seta: seta, L: L, cum: cum, bolas: bolas, fs: fs, t0: t0, dur: cont ? 2.3 : 1.8, vis: false };
+    card._est = e; return e;
+  }
+  function quadro(e, t) {
+    var rm = mq.matches, k = rm ? 99 : (e.t0 == null ? 0 : (t - e.t0) / e.dur), dz = sai(k);
+    e.fio.style.strokeDashoffset = (e.L * (1 - dz)).toFixed(1);
+    if (e.seta) { var ks = suave(.85, 1, dz); e.seta.style.opacity = ks; e.seta.setAttribute('transform', 'translate(' + ((1 - ks) * -6 + (rm ? 0 : Math.sin(t * 1.6) * 1.5 * ks)).toFixed(2) + ' 0)'); }
+    var prog = (e.t0 == null && !rm) ? -1 : dz;
+    e.bolas.forEach(function (b, i) { b.classList.toggle('on', prog >= (e.cum[i] || 0) / e.L - .02); });
+    e.card.classList.toggle('feito', prog >= .999);
+    e.fs.forEach(function (f) {
+      var c = prog < f.em ? 0 : sai((prog - f.em) * 6); if (rm) c = 1;
+      if (c < 1) f.nasceu = 0; else if (!f.nasceu) f.nasceu = t;
+      pos(f.m, (c >= 1 && !rm) ? vento(f, t) * suave(0, 1.5, t - f.nasceu) : 0, c);
+    });
+  }
+  var correr = false;
+  function laco() { var t = seg(), vivos = 0; cartoes.forEach(function (e) { if (e.vis) { vivos++; quadro(e, t); } });
+    if (vivos && !mq.matches) requestAnimationFrame(laco); else correr = false; }
+  function arrancar() { if (!correr) { correr = true; requestAnimationFrame(laco); } }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { var e = x.target._est; if (!e) return; e.vis = x.isIntersecting;
+      if (x.isIntersecting && e.t0 == null && x.intersectionRatio >= .45) e.t0 = seg() + .15; if (x.isIntersecting) quadro(e, seg()); });
+    arrancar();
+  }, { threshold: [0, .45] });
+  [].forEach.call(sec.querySelectorAll('.mc'), function (card) { card.classList.add('espera'); cartoes.push(montar(card, null)); io.observe(card); });
+  var larg = document.documentElement.clientWidth;
+  window.addEventListener('resize', function () { var w = document.documentElement.clientWidth; if (w === larg) return; larg = w;
+    cartoes = cartoes.map(function (e) { var n = montar(e.card, e.t0); n.vis = e.vis; return n; }); arrancar(); });
+  if (mq.addEventListener) mq.addEventListener('change', function () { cartoes.forEach(function (e) { quadro(e, seg()); }); arrancar(); });
+})();
