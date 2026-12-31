@@ -788,7 +788,8 @@ section:not(.dark) .cit footer{color:var(--tinta-2)}
 @media (prefers-reduced-motion:reduce){.copa.vento .f{animation:none}}
 
 /* v3.2.1: no computador a haste ocupa a linha do título e do texto (antes caía abaixo do texto) */
-@media (min-width:961px){.hist-h .haste{grid-row:1;grid-column:1/-1}}
+/* v3.3.1: a haste vive dentro da coluna do título (bloco normal), para não depender da posição na grelha */
+.hist-l{position:relative}
 
 /* ===== v3.3: Modelos de colaboração. A linha passa a ser uma haste com folhas, desenhada pelo site.js.
    Sem JavaScript fica a linha da v3.1. Movimento reduzido: tudo completo e parado. ===== */
