@@ -786,3 +786,6 @@ section:not(.dark) .cit footer{color:var(--tinta-2)}
 .copa.vento .f1{animation-delay:60ms}.copa.vento .f2{animation-delay:120ms}.copa.vento .f3{animation-delay:180ms}.copa.vento .f4{animation-delay:240ms}
 @media (max-width:960px){.hist-h.duas-c{gap:12px}.hist-h .historia{padding-left:44px}}
 @media (prefers-reduced-motion:reduce){.copa.vento .f{animation:none}}
+
+/* v3.2.1: no computador a haste ocupa a linha do título e do texto (antes caía abaixo do texto) */
+@media (min-width:961px){.hist-h .haste{grid-row:1;grid-column:1/-1}}

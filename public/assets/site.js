@@ -219,7 +219,8 @@
   document.querySelectorAll('.vg-arvore').forEach(function (a) { comVento(a, '.balanca', 1.8, [2.6, 2.4, 2.4, 1.7, 1.7], [1.9, 2.3, 2.1, 2.6, 2.8]); });
   document.querySelectorAll('.hero .copa').forEach(function (c) { comVento(c, '.f', 1.4, [1.7, 2.4, 2.6, 2.4, 1.7], [2.6, 2.3, 1.9, 2.1, 2.8]); });
 
-  // Haste de A nossa história: desce com a leitura; uma folha oficial por parágrafo
+  // Haste de A nossa história: desce com a leitura; uma folha oficial por parágrafo.
+  // v3.2.1: as posições contam a partir da própria haste (o navegador pode pô-la noutra linha da grelha).
   var grade = document.querySelector('.hist-h');
   if (!grade) return;
   var haste = grade.querySelector('.haste'), fio = haste.querySelector('.fio'), gF = haste.querySelector('.folhas'),
@@ -228,10 +229,10 @@
                ['M76.18 38.11 C84.10 41.59 92.37 35.72 94.15 29.34 C88.03 26.82 78.32 29.72 76.18 38.11Z', '#6FB3AC', 76.18, 38.11, 2.2]];
   var compr = 0, feito = 0, lista = [];
   function montar() {
-    var gr = grade.getBoundingClientRect(), pilha = getComputedStyle(grade).gridTemplateColumns.split(' ').length < 2;
+    var gr = haste.getBoundingClientRect(), pilha = getComputedStyle(grade).gridTemplateColumns.split(' ').length < 2;
     var h = hist.getBoundingClientRect(), x0, y0, ant, ys = [];
     if (pilha) { x0 = h.left - gr.left + 12; y0 = h.top - gr.top + 4; ant = y0 - 26; }
-    else { x0 = 6; y0 = titulo.getBoundingClientRect().bottom - gr.top + 28; ant = y0 + 14; }
+    else { var tr = titulo.getBoundingClientRect(); x0 = tr.left - gr.left + 6; y0 = tr.bottom - gr.top + 28; ant = y0 + 14; }
     pars.forEach(function (p) { var y = Math.max(p.getBoundingClientRect().top - gr.top + 18, ant + 44); ys.push(y); ant = y; });
     var d = 'M' + x0 + ' ' + y0, xa = x0, ya = y0, pts = [];
     ys.forEach(function (y, i) { var x = x0 + (i % 2 ? (pilha ? 6 : 18) : 0), m = (y - ya) / 2; d += ' C' + xa + ' ' + (ya + m) + ' ' + x + ' ' + (y - m) + ' ' + x + ' ' + y; pts.push([x, y]); xa = x; ya = y; });

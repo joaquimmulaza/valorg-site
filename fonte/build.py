@@ -118,8 +118,8 @@ def doc(title, desc, body, cur=None, slug='index', crumbs=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0E3B43">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/valorg-favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/valorg-favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=3.2">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
-<script src="/assets/site.js?v=3.2" defer></script></body></html>'''
+<link rel="stylesheet" href="/assets/site.css?v=3.2.1">{ldh}</head><body>{header(cur)}<main id="conteudo" tabindex="-1">{body}</main>{FOOT}
+<script src="/assets/site.js?v=3.2.1" defer></script></body></html>'''
 
 def limpa(h):
     # URLs limpas e absolutas
