@@ -830,3 +830,21 @@ section:not(.dark) .cit footer{color:var(--tinta-2)}
 .tl .ti[id]{scroll-margin-top:112px}
 @media (max-width:960px){.se-s .sect-ic{grid-template-columns:repeat(3,1fr)}.se-s .sect-ic li:nth-child(4){border-left:0}.se-s .sect-ic li:nth-child(n+4){border-top:1px solid var(--linha)}}
 @media (max-width:640px){.cr{grid-template-columns:1fr;gap:24px}.se-s .sect-ic{grid-template-columns:repeat(2,1fr)}.se-s .sect-ic li{border-left:1px solid var(--linha)}.se-s .sect-ic li:nth-child(odd){border-left:0}.se-s .sect-ic li:nth-child(n+3){border-top:1px solid var(--linha)}}
+
+/* v3.4.1: acertos de espaço vistos no teste da v3.4 no ar */
+/* Sobre nós: valores e Metodologia têm o mesmo fundo, por isso não somam dois espaços */
+.vl-s+.met-s{padding-top:0}
+/* Sectores: 5 caixas sem buracos em 3 e 2 colunas */
+@media (max-width:960px) and (min-width:641px){
+  .se-s .sect-ic{grid-template-columns:repeat(6,1fr)}
+  .se-s .sect-ic li{grid-column:span 2}
+  .se-s .sect-ic li:nth-child(n+4){grid-column:span 3}
+}
+/* telemóvel: lista arrumada, uma linha por sector (ícone + nome), divisórias inteiras */
+@media (max-width:640px){
+  .se-s{padding:48px 0}
+  .se-s .sect-ic{grid-template-columns:1fr;margin-top:24px}
+  .se-s .sect-ic li{flex-direction:row;justify-content:flex-start;gap:16px;padding:16px 20px;text-align:left;border-left:0;border-top:1px solid var(--linha)}
+  .se-s .sect-ic li:first-child{border-top:0}
+  .se-s .sect-ic .ic{width:28px;height:28px;flex:none}
+}
