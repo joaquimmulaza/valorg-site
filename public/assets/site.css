@@ -727,3 +727,51 @@ section:not(.dark) .cit footer{color:var(--tinta-2)}
   .desaf ul{grid-template-columns:1fr}
   .desaf b{font-size:21px;margin:14px 0 12px}
 }
+
+/* ===== v3.1 (31/12/2026): alterações da Gizela ===== */
+/* 1.1 logótipo com mais destaque */
+.top .wrap{height:100px}
+.top .logo svg{height:62px}
+.folha .t .logo svg{height:46px}
+/* WhatsApp de 31/12: título e imagem do topo alinhados ao centro */
+.hero .wrap{align-items:center}
+.hero .txt{padding:64px 0 72px}
+/* 3.2 modelos de colaboração */
+.mods{padding:96px 0 104px}
+.mods-g{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.mc{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-3);padding:40px 40px 36px}
+.mc h3{font-size:34px;font-weight:500}
+.mc-f{margin-top:12px;color:var(--tinta-2);font-size:18px;max-width:30em}
+.tempo{list-style:none;margin:32px 0 0;padding:0 0 28px;display:grid;grid-template-columns:repeat(3,1fr);position:relative;border-bottom:1px solid var(--linha)}
+.tempo::before{content:"";position:absolute;top:24px;left:24px;height:3px;background:var(--ouro)}
+.t-proj::before{right:calc(33.333% - 24px)}
+.t-cont::before{right:8px;background:var(--agua-claro)}
+.t-cont::after{content:"";position:absolute;top:18px;right:6px;width:12px;height:12px;border-top:3px solid var(--agua-claro);border-right:3px solid var(--agua-claro);transform:rotate(45deg)}
+.tempo li{position:relative;font:600 17px/1.3 var(--f-texto);color:var(--tinta)}
+.bola{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--ouro);color:var(--tinta);font:600 18px/1 var(--f-texto);margin-bottom:14px;position:relative}
+.bola.fim{background:var(--petroleo);color:var(--marfim)}
+.bola.fim .ic{width:22px;height:22px}
+.t-cont .bola{background:var(--agua-claro)}
+.mc dl{margin:24px 0 0}
+.mc dt{font-weight:700;color:var(--tinta);font-size:17px}
+.mc dd{margin:4px 0 0;color:var(--tinta-2);font-size:17px}
+.mc dd+dt{margin-top:18px}
+/* 5.3 prepare a sua candidatura */
+.prep-l{list-style:none;margin:16px 0 0;padding:0}
+.prep-l li{display:flex;gap:10px;align-items:flex-start;margin-top:12px;color:var(--tinta-2)}
+.prep-l .ic{width:20px;height:20px;color:var(--agua-escuro);margin-top:3px}
+@media (max-width:960px){
+  .top .wrap{height:80px}
+  .top .logo svg{height:46px}
+  .hero .txt{padding:0 0 16px}
+  .mods{padding:72px 0}
+  .mods-g{grid-template-columns:1fr;gap:20px;margin-top:32px}
+  .mc{padding:28px 22px}
+  .mc h3{font-size:26px}
+  .mc-f{font-size:16px}
+  .tempo li{font-size:15px}
+  .bola{width:40px;height:40px;font-size:16px}
+  .tempo::before{top:20px;left:20px}
+  .t-proj::before{right:calc(33.333% - 20px)}
+  .t-cont::after{top:14px}
+}
